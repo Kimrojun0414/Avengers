@@ -3,19 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>어벤져스: 둠스데이 완전 정복 (가족 TV 가이드)</title>
+  <title>어벤져스: 둠스데이 완전 정복 — 가족 TV 초상세 가이드</title>
   <style>
     :root {
-      --bg: #070b0e;
-      --surface: #11181f;
-      --surface-2: #18222c;
-      --text: #f3f6f8;
-      --muted: #9fb0be;
-      --accent: #10b981; /* 둠 그린 */
+      --bg: #070b0f;
+      --surface: #101720;
+      --surface-2: #17212e;
+      --surface-3: #1e2b3c;
+      --text: #f5f8fb;
+      --muted: #a6b7c9;
+      --doom: #10b981;
+      --doom-soft: rgba(16, 185, 129, 0.16);
       --gold: #f59e0b;
-      --red: #ef4444;
-      --blue: #3b82f6;
-      --border: rgba(255, 255, 255, 0.1);
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.16);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.16);
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.16);
+      --border: rgba(255, 255, 255, 0.12);
     }
 
     * {
@@ -27,29 +34,31 @@
     html {
       scroll-behavior: smooth;
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
+      font-size: 18px;
     }
 
     body {
-      line-height: 1.65;
-      padding-bottom: 80px;
+      line-height: 1.72;
+      padding-bottom: 100px;
+      background-image: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.14), transparent 45%);
     }
 
-    /* 상단 네비게이션 */
+    /* 상단 고정 네비게이션 */
     header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(7, 11, 14, 0.9);
-      backdrop-filter: blur(12px);
+      z-index: 200;
+      background: rgba(7, 11, 15, 0.92);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav-inner {
-      max-width: 1280px;
+    .nav-wrap {
+      max-width: 1400px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -57,711 +66,1324 @@
       flex-wrap: wrap;
     }
 
-    .logo {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--accent);
+    .brand {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--doom);
       letter-spacing: -0.02em;
+      white-space: nowrap;
     }
 
-    .logo span {
+    .brand span {
       color: var(--text);
     }
 
     nav {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     nav a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 1rem;
-      font-weight: 600;
-      padding: 8px 14px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      padding: 7px 14px;
       border-radius: 999px;
-      transition: all 0.2s;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
     }
 
     nav a:hover {
       color: var(--text);
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--surface-2);
+      border-color: var(--border);
     }
 
-    /* 공통 섹션 */
+    /* 레이아웃 */
     .container {
-      max-width: 1280px;
+      max-width: 1400px;
       margin: 0 auto;
-      padding: 64px 24px;
+      padding: 72px 24px 16px;
     }
 
-    .section-title {
-      font-size: 2.2rem;
+    .sec-kicker {
+      display: inline-block;
+      font-size: 0.92rem;
       font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--doom);
+      background: var(--doom-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
       margin-bottom: 12px;
-      letter-spacing: -0.02em;
     }
 
-    .section-sub {
-      font-size: 1.2rem;
+    .sec-title {
+      font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .sec-sub {
+      font-size: 1.15rem;
       color: var(--muted);
       margin-bottom: 36px;
+      max-width: 980px;
     }
 
-    /* 히어로 섹션 */
+    /* 히어로 */
     .hero {
-      padding: 96px 24px 72px;
+      padding: 88px 24px 64px;
       text-align: center;
-      background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.22), transparent 60%);
       border-bottom: 1px solid var(--border);
-    }
-
-    .hero-badge {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--accent);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 24px;
+      background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.22), transparent 62%);
     }
 
     .hero h1 {
-      font-size: clamp(2.4rem, 5vw, 4.2rem);
-      font-weight: 900;
+      font-size: clamp(2.4rem, 5vw, 4.3rem);
+      font-weight: 950;
       line-height: 1.15;
-      margin-bottom: 20px;
+      margin: 16px auto 22px;
+      max-width: 1080px;
     }
 
-    .hero h1 span {
-      color: var(--accent);
+    .hero h1 em {
+      font-style: normal;
+      color: var(--doom);
     }
 
     .hero p {
-      max-width: 820px;
-      margin: 0 auto 36px;
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       color: var(--muted);
+      max-width: 900px;
+      margin: 0 auto 34px;
     }
 
-    .hero-actions {
+    .hero-btns {
       display: flex;
       justify-content: center;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: 14px 28px;
-      border-radius: 12px;
-      font-size: 1.1rem;
-      font-weight: 700;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 1.05rem;
       text-decoration: none;
-      cursor: pointer;
       border: none;
-      transition: transform 0.15s, opacity 0.15s;
+      cursor: pointer;
+      transition: transform 0.16s ease, filter 0.16s ease;
     }
 
     .btn:hover {
       transform: translateY(-2px);
-      opacity: 0.92;
+      filter: brightness(1.06);
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #04110b;
+    .btn-green {
+      background: var(--doom);
+      color: #04120c;
     }
 
-    .btn-secondary {
+    .btn-ghost {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
     }
 
-    /* 카드 그리드 */
+    /* 카드 & 그리드 */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
       gap: 24px;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
       gap: 24px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 28px;
     }
 
-    .card-tag {
-      display: inline-block;
-      font-size: 0.9rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 8px;
-      margin-bottom: 14px;
-    }
-
-    .tag-green { background: rgba(16, 185, 129, 0.18); color: #34d399; }
-    .tag-gold { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
-    .tag-red { background: rgba(239, 68, 68, 0.18); color: #f87171; }
-    .tag-blue { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
-
     .card h3 {
-      font-size: 1.55rem;
+      font-size: 1.45rem;
+      font-weight: 850;
       margin-bottom: 12px;
     }
 
     .card p {
-      font-size: 1.12rem;
       color: var(--muted);
+      font-size: 1.06rem;
+      margin-bottom: 12px;
     }
 
-    .analogy-box {
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .pill-green { background: var(--doom-soft); color: #34d399; }
+    .pill-gold { background: var(--gold-soft); color: #fbbf24; }
+    .pill-blue { background: var(--blue-soft); color: #7dd3fc; }
+    .pill-red { background: var(--red-soft); color: #fca5a5; }
+    .pill-purple { background: var(--purple-soft); color: #e9d5ff; }
+
+    .mom-box {
       margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: rgba(245, 158, 11, 0.09);
       border-left: 4px solid var(--gold);
-      font-size: 1.05rem;
       color: var(--text);
+      font-size: 1.04rem;
     }
 
-    /* 로키 특별 섹션 */
-    .loki-box {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(17, 24, 31, 0.95));
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      border-radius: 24px;
-      padding: 36px;
+    .mom-box strong {
+      color: #fbbf24;
+    }
+
+    .ts-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--doom);
+      background: rgba(16, 185, 129, 0.1);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 4px;
+    }
+
+    /* 타임라인 스텝 */
+    .timeline-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      margin-top: 24px;
+    }
+
+    .step-item {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 28px;
-      align-items: center;
+      grid-template-columns: 76px 1fr;
+      gap: 18px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
     }
 
-    .loki-emoji {
-      font-size: 5rem;
-      text-align: center;
+    .step-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
     }
 
-    .loki-box h3 {
-      font-size: 2rem;
+    .step-badge {
+      background: var(--surface-3);
+      border: 1px solid var(--doom);
       color: #34d399;
-      margin-bottom: 12px;
+      font-weight: 900;
+      font-size: 1rem;
+      text-align: center;
+      padding: 8px 6px;
+      border-radius: 12px;
     }
 
-    .loki-box p {
-      font-size: 1.18rem;
-      margin-bottom: 12px;
+    .step-item h4 {
+      font-size: 1.24rem;
+      margin-bottom: 6px;
     }
 
-    /* 캐릭터 필터 */
-    .filters {
+    .step-item p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* 캐릭터 필터 & 카드 */
+    .filter-bar {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .filter-btn {
-      padding: 10px 20px;
+      padding: 10px 18px;
       border-radius: 999px;
-      border: 1px solid var(--border);
       background: var(--surface);
       color: var(--muted);
-      font-size: 1.05rem;
-      font-weight: 700;
+      border: 1px solid var(--border);
+      font-size: 1rem;
+      font-weight: 750;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.2s ease;
     }
 
     .filter-btn.active,
     .filter-btn:hover {
-      background: var(--accent);
-      color: #04110b;
-      border-color: var(--accent);
-    }
-
-    .char-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 20px;
+      background: var(--doom);
+      color: #04120c;
+      border-color: var(--doom);
     }
 
     .char-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 24px;
-      cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
     .char-card:hover {
       transform: translateY(-4px);
-      border-color: var(--accent);
+      border-color: var(--doom);
     }
 
-    .char-icon {
-      font-size: 2.5rem;
+    .char-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
       margin-bottom: 12px;
+    }
+
+    .char-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: var(--surface-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
     }
 
     .char-name {
-      font-size: 1.4rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .char-team {
-      font-size: 0.95rem;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .char-short {
-      font-size: 1.05rem;
-      color: var(--muted);
-    }
-
-    .char-more {
-      margin-top: 16px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--gold);
-    }
-
-    /* 모달 */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      z-index: 200;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--accent);
-      border-radius: 24px;
-      max-width: 640px;
-      width: 100%;
-      padding: 36px;
-      position: relative;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 18px;
-      right: 20px;
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--text);
-      border: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
       font-size: 1.3rem;
-      cursor: pointer;
+      font-weight: 850;
+      line-height: 1.25;
     }
 
-    .modal h3 {
-      font-size: 2rem;
-      margin-bottom: 6px;
+    .char-role {
+      font-size: 0.92rem;
+      font-weight: 750;
+      color: #34d399;
     }
 
-    .modal .team-label {
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 1.1rem;
-      margin-bottom: 18px;
+    .char-body p {
+      font-size: 1.02rem;
+      color: var(--muted);
+      margin-bottom: 10px;
     }
 
-    .modal p {
-      font-size: 1.15rem;
-      margin-bottom: 16px;
+    .char-body strong {
       color: var(--text);
     }
 
-    /* 영상 가이드 */
-    .video-card {
-      background: var(--surface-2);
+    /* 아코디언 잡지식 */
+    .trivia-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 16px;
+    }
+
+    details.trivia-item {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
+      border-radius: 16px;
+      padding: 18px 22px;
+    }
+
+    details.trivia-item[open] {
+      border-color: var(--doom);
+      background: var(--surface-2);
+    }
+
+    details.trivia-item summary {
+      font-size: 1.14rem;
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    details.trivia-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.trivia-item p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+
+    /* 영상 카드 */
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
     }
 
     .video-card h4 {
-      font-size: 1.3rem;
-      margin-bottom: 10px;
-      color: var(--gold);
+      font-size: 1.2rem;
+      font-weight: 850;
+      line-height: 1.35;
+      margin-bottom: 6px;
     }
 
-    .video-keyword {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 8px 14px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.08);
+    .video-meta {
+      font-size: 0.92rem;
+      color: var(--gold);
       font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .video-card p {
       font-size: 1rem;
+      color: var(--muted);
+    }
+
+    .video-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: var(--surface-3);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.98rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: background 0.2s ease, color 0.2s ease;
+      word-break: break-all;
+    }
+
+    .video-link:hover {
+      background: var(--doom);
+      color: #04120c;
+    }
+
+    /* 테이블 */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    th, td {
+      padding: 16px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 1.02rem;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: #34d399;
+      font-weight: 850;
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    td strong {
+      color: var(--text);
     }
 
     footer {
       text-align: center;
       color: var(--muted);
       font-size: 1rem;
-      padding-top: 40px;
+      margin-top: 64px;
+      padding: 36px 24px 0;
       border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      html { font-size: 16px; }
+      .grid-2, .grid-3, .grid-4, .trivia-list { grid-template-columns: 1fr; }
+      .step-item { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="nav-inner">
-      <div class="logo">AVENGERS: <span>DOOMSDAY</span></div>
+    <div class="nav-wrap">
+      <div class="brand">AVENGERS: <span>DOOMSDAY</span></div>
       <nav>
-        <a href="#concepts">핵심 개념</a>
-        <a href="#earths">지구 번호</a>
-        <a href="#loki">로키 특별편</a>
-        <a href="#characters">등장인물 도감</a>
-        <a href="#videos">영상 가이드</a>
+        <a href="#multiverse">1. 멀티버스·인커전</a>
+        <a href="#earths">2. 지구 소개</a>
+        <a href="#earth616">3. 지구-616 심층</a>
+        <a href="#other-earths">4. 828·10005 심층</a>
+        <a href="#loki-section">5. 로키</a>
+        <a href="#doom-section">6. 닥터 둠·전투</a>
+        <a href="#characters">7. 전 인물 도감</a>
+        <a href="#videos">8. 유튜브 영상 모음</a>
+        <a href="#trivia">9. 잡지식·부가설명</a>
       </nav>
     </div>
   </header>
 
   <section class="hero">
-    <div class="hero-badge">엄마와 가족을 위한 100% 쉬운 TV 가이드</div>
-    <h1>어벤져스: <span>둠스데이</span><br />한눈에 완전 정복</h1>
+    <div class="sec-kicker">가족 TV 시청용 초상세 가이드 • 무비띵크 총정리 기반</div>
+    <h1>어벤져스: <em>둠스데이</em><br />멀티버스·인커전·등장인물·닥터 둠 대백과</h1>
     <p>
-      어벤져스를 하나도 몰라도 괜찮아요! 멀티버스, 인커전, 지구 번호, 로키와 닥터 둠까지
-      영화 보기 전에 꼭 알아야 할 내용만 큼직하고 쉽게 정리했습니다.
+      어벤져스를 전혀 모르셔도 괜찮습니다. 먼저 <strong>멀티버스와 인커전</strong>을 쉽게 이해하고,
+      <strong>지구-616 · 지구-828 · 지구-10005</strong>와 〈엔드게임〉 이후 <strong>등장인물들이 겪은 일</strong>,
+      <strong>로키</strong>와 <strong>닥터 둠</strong>의 목적과 대결 구도, 그리고 <strong>잡지식과 영상 모음</strong>까지 한곳에 모두 담았습니다.
     </p>
-    <div class="hero-actions">
-      <a href="#concepts" class="btn btn-primary">멀티버스·인커전부터 보기</a>
-      <a href="#characters" class="btn btn-secondary">등장인물 도감 바로가기</a>
+    <div class="hero-btns">
+      <a href="#multiverse" class="btn btn-green">멀티버스·인커전부터 차근히 보기</a>
+      <a href="#characters" class="btn btn-ghost">등장인물 도감 바로가기</a>
+      <a href="#videos" class="btn btn-ghost">유튜브 영상 15편 바로가기</a>
     </div>
   </section>
 
-  <!-- 핵심 개념 -->
-  <section id="concepts" class="container">
-    <h2 class="section-title">1. 딱 두 가지만 알면 영화가 100% 이해돼요</h2>
-    <p class="section-sub">어려운 SF 용어는 버리고 일상 비유로 쉽게 이해해 보세요.</p>
+  <!-- 1. 멀티버스와 인커전 -->
+  <section id="multiverse" class="container">
+    <div class="sec-kicker">STEP 01 • 세계관의 뼈대</div>
+    <h2 class="sec-title">멀티버스와 인커전: 왜 우주가 부딪히고 사라지는가?</h2>
+    <p class="sec-sub">
+      〈엔드게임〉(인피니티 사가) 이후 마블 세계관은 한 세계의 영웅담을 넘어, 여러 우주가 맞물리는 ‘멀티버스 사가’로 확장되었습니다.
+      <span class="ts-tag">01:30 ~ 03:52</span>
+    </p>
 
     <div class="grid-2">
       <div class="card">
-        <span class="card-tag tag-blue">개념 ①</span>
-        <h3>멀티버스 (Multiverse)</h3>
-        <p>우리가 사는 우주 말고도, 똑같은 지구가 조금씩 다른 모습으로 존재하는 <strong>수많은 평행우주</strong>를 말합니다.</p>
-        <div class="analogy-box">
-          💡 <strong>엄마를 위한 비유:</strong> 아파트 101동, 102동, 103동처럼 겉은 비슷한데 각 집마다 사는 가족과 분위기가 다른 것과 같아요!
+        <span class="pill pill-blue">멀티버스 (Multiverse)</span>
+        <h3>수많은 평행우주의 존재</h3>
+        <p>
+          우리가 속한 우주 말고도, 비슷한 듯 다른 역사와 법칙, 인물을 가진 수많은 평행우주들이 존재합니다.
+          원래 우주는 여러 개였지만, 드라마 〈로키〉에 등장한 <strong>31세기 과학자</strong>가 멀티버스를 발견한 뒤
+          여러 우주의 자신들—그중 공격적인 <strong>정복자 캉</strong> 변종들—이 서로 우주를 차지하려 전쟁을 벌였습니다.
+          <span class="ts-tag">04:07 ~ 04:44</span>
+        </p>
+        <p>
+          이 과학자는 전쟁을 막기 위해 다른 지구들과의 통로를 끊어 격리시키고, <strong>단 하나의 지구</strong>만 남긴 채
+          ‘신성한 시간선’이라 부르며 <strong>TVA(시간 변동 관리국)</strong>가 감시·관리하게 만들었습니다.
+          <span class="ts-tag">04:44 ~ 05:14</span>
+        </p>
+        <div class="mom-box">
+          <strong>💡 엄마를 위한 비유:</strong> 옆집, 아랫집, 다른 동 아파트처럼 여러 세계가 원래 있었는데, 한 과학자가 문과 복도를 잠가버리고 한 집만 관리하던 거예요!
         </div>
       </div>
 
       <div class="card">
-        <span class="card-tag tag-red">개념 ②</span>
-        <h3>인커전 (Incursion)</h3>
-        <p>서로 다른 두 우주(지구)가 <strong>정면으로 충돌해서 둘 중 하나 혹은 둘 다 사라져 버리는 대재앙</strong>입니다.</p>
-        <div class="analogy-box">
-          💡 <strong>엄마를 위한 비유:</strong> 고속도로에서 다른 차선을 달리던 두 차가 정면충돌 직전인 상황이에요. 영웅들은 이걸 막으려고 뭉칩니다!
+        <span class="pill pill-red">인커전 (Incursion)</span>
+        <h3>두 지구가 부딪쳐 함께 소멸하는 대재앙</h3>
+        <p>
+          <strong>인커전</strong>은 〈둠스데이〉의 가장 무서운 시한폭탄입니다. 우주의 여러 지구가 나란히 놓여 있을 때,
+          누군가 우주 경계를 자주 넘나들거나 다른 지구에 너무 오래 머물면 <strong>두 우주 사이의 경계막이 약해집니다</strong>.
+          <span class="ts-tag">01:59 ~ 02:19</span>
+        </p>
+        <p>
+          시간이 흐를수록 두 지구는 서로를 끌어당기다 <strong>정면 충돌</strong>하게 되고, 그 결과 <strong>양쪽 지구(혹은 충돌한 세계)가 소멸</strong>해 버립니다.
+          〈닥터 스트레인지: 대혼돈의 멀티버스〉에서도 차원 이동과 다른 우주 몸에 정신을 빙의하는 ‘드림워킹’이 인커전을 촉발하는 핵심 위협으로 등장했습니다.
+          <span class="ts-tag">02:19 ~ 03:41</span>
+        </p>
+        <div class="mom-box">
+          <strong>💡 엄마를 위한 비유:</strong> 차선을 넘어 다른 길로 자꾸 끼어들다 두 차가 정면충돌하면 둘 다 크게 망가지듯, 두 지구가 부딪쳐 통째로 사라지는 재앙이 인커전이에요!
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-box">
+      <h3 style="font-size:1.45rem; margin-bottom:14px;">시간선이 다시 갈라지고 〈둠스데이〉로 이어진 흐름</h3>
+      <div class="step-item">
+        <div class="step-badge">1단계</div>
+        <div>
+          <h4>〈어벤져스: 엔드게임〉의 ‘시간 강탈’과 로키의 도주 <span class="ts-tag">05:33 ~ 06:41</span></h4>
+          <p>어벤져스 멤버들이 인피니티 스톤을 되찾기 위해 과거로 갔을 때, 예상치 못한 변수로 <strong>로키가 테서랙트(우주 스톤이 담긴 상자)를 들고 사라지면서</strong> 예정에 없던 시간선 분기가 일어납니다. 토니 스타크와 스티브 로저스가 더 과거로 돌아가 상황을 수습했지만, 도망친 로키의 이야기는 드라마 〈로키〉로 이어집니다.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-badge">2단계</div>
+        <div>
+          <h4>TVA와 실비, 그리고 멀티버스의 재개방 <span class="ts-tag">06:54 ~ 08:30</span></h4>
+          <p>원래 타임라인을 벗어난 존재를 ‘변종’이라 부르며 시간선을 정리하던 TVA의 체제 속에서, 또 다른 로키 변종인 <strong>실비</strong>가 시간선을 통제하던 과학자를 죽이면서 하나로 묶여 있던 시간이 여러 갈래로 다시 뻗어나가기 시작합니다.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-badge">3단계</div>
+        <div>
+          <h4>캉 구상에서 닥터 둠·인커전 중심으로 <span class="ts-tag">09:30 ~ 10:09</span></h4>
+          <p>원래 멀티버스 사가에는 정복자 캉의 수많은 변종들이 큰 축으로 계획되었으나, 배우 이슈로 방향이 조정되면서 <strong>로버트 다우니 주니어가 연기하는 닥터 둠</strong>이 전면에 서고, 기존에 다뤄졌던 <strong>인커전 위기</strong>가 〈어벤져스: 둠스데이〉의 중심 무대로 연결되었습니다.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 지구 번호 -->
+  <!-- 2. 지구 소개 -->
   <section id="earths" class="container">
-    <h2 class="section-title">2. 지구-616? 828? 10005? 뭐가 다른가요?</h2>
-    <p class="section-sub">평행우주마다 구별하기 쉽게 붙여놓은 '아파트 동·호수'라고 생각하면 편해요.</p>
+    <div class="sec-kicker">STEP 02 • 평행우주의 무대</div>
+    <h2 class="sec-title">지구-616, 지구-828, 지구-10005: 어떤 지구들이 얽히나?</h2>
+    <p class="sec-sub">
+      마블의 평행우주들은 서로 다른 번호로 구분됩니다. 이번 영화에서는 메인 세계인 지구-616, 판타스틱 4와 닥터 둠이 얽힌 지구-828, 그리고 엑스맨 계열의 지구-10005가 핵심 축을 이룹니다.
+      <span class="ts-tag">05:03 ~ 05:24, 10:09 ~ 12:35</span>
+    </p>
 
     <div class="grid-3">
       <div class="card">
-        <span class="card-tag tag-gold">메인 우주</span>
-        <h3>지구-616</h3>
-        <p>지금까지 우리가 봤던 <strong>어벤져스</strong>(캡틴 아메리카, 토르, 닥터 스트레인지, 스파이더맨 등)가 사는 기본 우주입니다.</p>
+        <span class="pill pill-gold">메인 세계관</span>
+        <h3>지구-616 (Earth-616)</h3>
+        <p>
+          우리가 〈아이언맨〉부터 〈어벤져스: 엔드게임〉, 그리고 그 이후 드라마와 영화들까지 꾸준히 따라온 <strong>기본 MCU 지구</strong>입니다.
+          <span class="ts-tag">05:03, 10:10</span>
+        </p>
+        <p>
+          토르, 샘 윌슨(캡틴 아메리카), 버키, 썬더볼츠/뉴 어벤져스, 와칸다의 슈리와 음바쿠, 탈로칸의 네이머, 앤트맨, 샹치 등이 활동하는 무대입니다.
+        </p>
+        <div class="mom-box">
+          <strong>💡 한줄 요약:</strong> 지금까지 우리가 봐온 ‘어벤져스 본진 동네’예요.
+        </div>
       </div>
 
       <div class="card">
-        <span class="card-tag tag-blue">레트로 미래 우주</span>
-        <h3>지구-828</h3>
-        <p><strong>판타스틱 4</strong>가 사는 세계! 1960년대 복고풍 느낌에 첨단 우주 과학이 섞인 독특한 지구입니다.</p>
+        <span class="pill pill-blue">1960년대 레트로 퓨처</span>
+        <h3>지구-828 (Earth-828)</h3>
+        <p>
+          <strong>판타스틱 4</strong>가 살아가는 우주로, 1960년대 감성의 복고풍 미래(레트로 퓨처) 분위기가 특징입니다. 이 지구에는 어벤져스 대신 판타스틱 4가 국민 영웅으로 자리 잡고 있습니다.
+          <span class="ts-tag">10:10, 49:29 ~ 49:39</span>
+        </p>
+        <p>
+          〈판타스틱 4〉 영화의 배경이자 닥터 둠과 리드 리처즈의 인연, 그리고 아이 프랭클린 리처즈의 존재와 연결되는 중요한 세계입니다.
+          <span class="ts-tag">50:25, 52:12, 52:54</span>
+        </p>
+        <div class="mom-box">
+          <strong>💡 한줄 요약:</strong> 옛날 60년대 느낌에 첨단 과학이 더해진 ‘판타스틱 4 동네’예요.
+        </div>
       </div>
 
       <div class="card">
-        <span class="card-tag tag-green">돌연변이 우주</span>
-        <h3>지구-10005</h3>
-        <p>옛날부터 사랑받아온 <strong>엑스맨</strong>(프로페서 X, 매그니토, 사이클롭스, 울버린 등)이 사는 우주입니다.</p>
+        <span class="pill pill-green">돌연변이 세계관</span>
+        <h3>지구-10005 (Earth-10005)</h3>
+        <p>
+          20세기 폭스 시절부터 이어져 온 <strong>엑스맨 시리즈</strong> 계열의 돌연변이 지구입니다. 〈더 마블스〉 엔딩에서 모니카 램보가 건너간 세계와 〈데드풀과 울버린〉을 거치며 여러 평행우주·엑스맨 세계와의 접점이 부각되었습니다.
+          <span class="ts-tag">05:14, 10:10, 11:13, 12:01, 34:57</span>
+        </p>
+        <p>
+          프로페서 X, 매그니토, 사이클롭스, 미스틱, 나이트크롤러, 비스트, 갬빗 등 오랜 시간 사랑받은 돌연변이 인물들이 등장합니다.
+          <span class="ts-tag">35:12 ~ 48:42</span>
+        </p>
+        <div class="mom-box">
+          <strong>💡 한줄 요약:</strong> 초능력 돌연변이들이 모여 사는 ‘엑스맨 동네’예요.
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 로키 특별편 -->
-  <section id="loki" class="container">
-    <h2 class="section-title">3. 이 모든 우주를 붙잡고 있는 숨은 핵심: 로키</h2>
-    <p class="section-sub">둠스데이의 판도를 뒤흔드는 가장 중요한 인물이에요.</p>
+  <!-- 3. 지구-616 심층 -->
+  <section id="earth616" class="container">
+    <div class="sec-kicker">STEP 03 • 지구-616 상세 행적</div>
+    <h2 class="sec-title">〈지구-616〉 인물들은 〈엔드게임〉 이후 뭘 했을까?</h2>
+    <p class="sec-sub">
+      타노스와의 결전 이후 지구-616의 영웅들은 각자의 자리에서 새로운 역할을 맡고, 위기를 겪으며 〈둠스데이〉의 전선에 서게 됩니다.
+      <span class="ts-tag">14:14 ~ 34:57</span>
+    </p>
 
-    <div class="loki-box">
-      <div class="loki-emoji">🌳👑</div>
-      <div>
-        <h3>이야기의 신, 로키 (Loki)</h3>
+    <div class="grid-2">
+      <div class="card">
+        <span class="pill pill-gold">천둥의 신 &amp; 아빠</span>
+        <h3>토르와 딸 ‘러브’ <span class="ts-tag">14:14 ~ 16:34</span></h3>
         <p>
-          옛날엔 토르의 말썽쟁이 동생이었지만, 드라마 <strong>〈로키 시즌 2〉</strong> 끝에서
-          모든 멀티버스 시간선을 두 손으로 직접 붙잡고 살려낸 <strong>‘우주의 나무지기’</strong>가 되었습니다.
+          <strong>토르는 누구?</strong> 아스가르드의 왕자이자 번개와 폭풍을 다루는 신으로, 〈엔드게임〉 이후 뉴 아스가르드의 왕위를 발키리에게 넘기고 가디언즈 오브 갤럭시 멤버들과 우주로 떠났습니다.
         </p>
         <p>
-          <strong>왜 중요할까요?</strong> 멀티버스가 무너지는 인커전 위기 속에서, 모든 우주를 지탱하는
-          로키가 <strong>닥터 둠</strong>과 어떤 식으로 마주치게 될지가 이번 영화 최고의 관전 포인트 중 하나입니다!
+          <strong>뭘 했나?</strong> 몸을 추스르며 여정을 이어가던 중, 딸을 잃은 뒤 신들에게 배신감과 분노를 품고 ‘네크로소드’ 검으로 신들을 사냥하던 <strong>신 도살자 고르</strong>와 맞섰습니다. 이 과정에서 묠니르를 든 <strong>마이티 토르(제인 포스터)</strong>가 병마와 싸우다 세상을 떠났고, 토르는 고르가 남긴 딸 <strong>러브</strong>를 직접 거두어 키우는 딸바보 아빠가 되었습니다.
+        </p>
+        <div class="mom-box">
+          <strong>💡 꼭 기억할 점:</strong> 토르에게 <strong>‘러브’라는 딸</strong>이 생겼다는 점! 이번 영화에서도 가족을 지키는 마음이 중요한 동기가 됩니다.
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="pill pill-blue">새로운 방패의 주인</span>
+        <h3>샘 윌슨(캡틴 아메리카) &amp; 호아킨 토레스(팔콘) <span class="ts-tag">16:44 ~ 19:43</span></h3>
+        <p>
+          <strong>샘 윌슨은 누구?</strong> 스티브 로저스에게 방패를 물려받은 인물입니다. 처음에는 방패의 무게 때문에 망설였지만, 결국 초능력이나 슈퍼솔저 혈청 없이도 날개와 방패, 그리고 굳은 신념만으로 <strong>두 번째 캡틴 아메리카</strong>가 되었습니다.
+        </p>
+        <p>
+          <strong>뭘 했나?</strong> 존 워커(U.S. 에이전트)와의 갈등을 겪고, 〈캡틴 아메리카: 브레이브 뉴 월드〉에서는 미국 대통령이 된 로스 장군과의 대립, 셀레스티얼 시체섬에서 발견된 <strong>아다만티움</strong>을 둘러싼 국제 갈등, 레드 헐크 사태 등을 거치며 진정한 리더로 거듭났습니다. 샘이 캡틴이 되면서 팔콘 자리는 <strong>호아킨 토레스</strong>가 이어받았습니다.
+        </p>
+        <div class="mom-box">
+          <strong>💡 꼭 기억할 점:</strong> 초능력 없이도 스티브의 정신을 이어받은 <strong>현역 캡틴 아메리카가 샘 윌슨</strong>이라는 점!
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="pill pill-purple">썬더볼츠 → 뉴 어벤져스</span>
+        <h3>버키 반즈와 옐레나 벨로바 팀 <span class="ts-tag">19:43 ~ 28:41</span></h3>
+        <p>
+          <strong>버키 반즈:</strong> 과거 윈터 솔저 시절의 상처와 죄책을 딛고 속죄의 길을 걸어온 백 살 넘은 금속 왼팔 전사로, 발렌티나 알레그라 드 폰테인의 불법 실험과 움직임을 추적하다 옐레나의 팀에 합류하며 <strong>뉴 어벤져스</strong>의 일원이 됩니다.
+        </p>
+        <p>
+          <strong>옐레나 벨로바와 동료들:</strong> 블랙 위도우 나타샤의 동생(소련의 위장 가족 작전과 레드 룸 암살자 훈련을 거친 인물)인 옐레나는 언니를 잃은 아픔을 안고 있습니다. 썬더볼츠 멤버들(<strong>레드 가디언 알렉세이, U.S. 에이전트 존 워커, 고스트 에이바 스타, 그리고 압도적 힘과 어둠의 괴물 ‘보이드’를 품은 센트리/밥</strong>)은 발렌티나의 함정 속에서 서로를 구하며 <strong>‘뉴 어벤져스’</strong>로 묶이게 됩니다.
+        </p>
+        <div class="mom-box">
+          <strong>💡 꼭 기억할 점:</strong> 거친 과거를 지닌 멤버들이 뭉친 ‘뉴 어벤져스’와, 내면에 괴물 ‘보이드’를 안고 있는 <strong>센트리(밥)</strong>의 불안정한 힘!
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="pill pill-green">와칸다 · 탈로칸 · 히어로들</span>
+        <h3>슈리, 음바쿠, 네이머, 앤트맨, 샹치 <span class="ts-tag">28:41 ~ 34:57</span></h3>
+        <p>
+          <strong>발렌티나 알레그라 드 폰테인:</strong> CIA 국장 자리까지 오른 조율자로, 초인적 힘과 자원을 통제하려는 신념을 지닌 핵심 인물입니다.
+        </p>
+        <p>
+          <strong>슈리·음바쿠·네이머:</strong> 티찰라를 떠나보낸 뒤 새로운 <strong>블랙 팬서</strong>가 된 슈리(티찰라의 아들 존재도 밝혀짐), 든든한 조력자이자 왕위 구도와 맞닿은 <strong>음바쿠</strong>, 그리고 발목 날개와 수중 능력을 가진 돌연변이이자 해저 왕국 <strong>탈로칸</strong>의 왕 <strong>네이머</strong>가 얽힙니다.
+        </p>
+        <p>
+          <strong>앤트맨 &amp; 샹치:</strong> 양자 영역에서 캉의 변종과 맞섰던 <strong>스콧 랭</strong>과 딸 캐시, 그리고 천년 역사의 무기 <strong>텐 링즈</strong>에서 발신되는 정체불명의 우주 신호 떡밥을 안고 있는 <strong>샹치</strong> 역시 이번 거대한 국면과 이어집니다.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- 등장인물 도감 -->
+  <!-- 4. 지구-828 & 지구-10005 심층 -->
+  <section id="other-earths" class="container">
+    <div class="sec-kicker">STEP 04 • 다른 지구들의 주역들</div>
+    <h2 class="sec-title">〈지구-10005〉 엑스맨과 〈지구-828〉 판타스틱 4</h2>
+    <p class="sec-sub">
+      이번 영화의 또 다른 큰 매력은 오랜 세월 팬들의 사랑을 받아온 오리지널 엑스맨 배우들과 판타스틱 4가 멀티버스 무대에 합류한다는 점입니다.
+      <span class="ts-tag">34:57 ~ 52:55</span>
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="pill pill-green">지구-10005 • 돌연변이 군단</span>
+        <h3>오리지널 엑스맨 주요 인물 정리 <span class="ts-tag">34:57 ~ 49:17</span></h3>
+        <p>
+          <strong>찰스 자비에(프로페서 X):</strong> 자비에 영재학교를 세운 최강 텔레파시 능력자로, 증폭기 ‘세레브로’를 쓰면 전 세계 사람의 정신에도 닿을 수 있는 거목입니다.
+        </p>
+        <p>
+          <strong>에릭 렌셔(매그니토):</strong> 금속과 자기장을 다루는 능력자이자 홀로코스트 생존자로, 인간에 대한 깊은 불신을 품고 찰스와 우정과 대립(체스로 상징되는 관계)을 이어온 인물입니다.
+        </p>
+        <p>
+          <strong>사이클롭스·미스틱·나이트크롤러·비스트·갬빗:</strong> 눈에서 옵틱 블라스트를 쏘는 현장 지휘관 <strong>사이클롭스</strong>, 외모·목소리·체형까지 완벽히 변신하는 <strong>미스틱</strong>, 순간이동 능력을 지닌 <strong>나이트크롤러</strong>, 지성과 야성미를 겸비한 <strong>비스트</strong>, 운동 에너지를 폭발시키는 <strong>갬빗</strong>까지 합류하며 20년 넘게 이어진 엑스맨 서사의 큰 매듭을 함께 풀어나갑니다.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="pill pill-blue">지구-828 • 우주 가족 히어로</span>
+        <h3>판타스틱 4 주요 인물 정리 <span class="ts-tag">49:17 ~ 52:55</span></h3>
+        <p>
+          <strong>리드 리처즈(미스터 판타스틱):</strong> 몸을 고무처럼 늘리는 능력과 세계 최고 수준의 과학 지능을 지닌 리더로, 닥터 둠(빅터)과 과거 인연이 얽혀 있습니다.
+        </p>
+        <p>
+          <strong>수 스톰(인비저블 우먼):</strong> 투명화와 강력한 포스필드를 다루는 핵심 전력으로, 행성을 삼키는 거대 존재 <strong>갤럭투스</strong>급 위협 앞에서도 막중한 힘을 발휘합니다.
+        </p>
+        <p>
+          <strong>조니 스톰(휴먼 토치) &amp; 벤 그림(씽):</strong> 불꽃 비행 능력을 지닌 조니와 바위 몸과 괴력을 가진 벤이 팀을 이루며, 리드와 수의 아이 <strong>프랭클린 리처즈</strong>가 지닌 남다른 힘이 멀티버스와 닥터 둠의 시선과 맞물리며 큰 주목을 받습니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 로키 -->
+  <section id="loki-section" class="container">
+    <div class="sec-kicker">STEP 05 • 멀티버스의 중심축</div>
+    <h2 class="sec-title">로키는 어떻게 되었나? 왜 가장 중요할까?</h2>
+    <p class="sec-sub">
+      예전의 장난꾸러기 악동 로키를 떠올리셨다면 완전히 달라진 모습에 놀라실 겁니다.
+      <span class="ts-tag">07:42 ~ 09:30, 12:35</span>
+    </p>
+
+    <div class="card" style="border-color: rgba(16, 185, 129, 0.45); background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(16, 23, 32, 0.96));">
+      <span class="pill pill-green">이야기의 신 (God of Stories)</span>
+      <h3>모든 멀티버스 시간선을 붙잡은 존재</h3>
+      <p>
+        드라마 〈로키〉 시즌 2 결말에서 로키는 갈라지고 붕괴하던 수많은 시간선들을 직접 손으로 붙잡아 하나의 거대한 <strong>‘이야기의 나무’</strong>처럼 지탱하는 <strong>이야기의 신</strong>이 되었습니다.
+        <span class="ts-tag">08:15, 12:35</span>
+      </p>
+      <p>
+        이제 마블 멀티버스에 존재하는 수많은 평행우주와 가지들은 로키가 지탱하는 시간선의 흐름과 맞물려 있습니다. 그렇기 때문에 멀티버스가 흔들리고 인커전이 발생하는 위기 속에서, <strong>로키가 어떤 위치에 있고 어떤 선택을 하는지</strong>가 전체 이야기의 핵심 열쇠가 됩니다.
+      </p>
+      <div class="mom-box">
+        <strong>💡 엄마를 위한 비유:</strong> 예전엔 집안에서 사고만 치던 막내아들이, 이제는 온 집안(수많은 평행우주)의 기둥을 두 손으로 떠받치는 수호신이 된 거예요!
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 닥터 둠과 전투 -->
+  <section id="doom-section" class="container">
+    <div class="sec-kicker">STEP 06 • 최상급 빌런과 대결 구도</div>
+    <h2 class="sec-title">닥터 둠은 누구이고, 왜 움직이며, 어디서 맞붙나?</h2>
+    <p class="sec-sub">
+      닥터 둠(빅터 폰 둠)은 과학과 마법을 겸비한 마블 최상급 빌런이자 국가 통치자로, 로버트 다우니 주니어가 연기하며 세계적인 화제를 모았습니다.
+      <span class="ts-tag">12:45 ~ 13:56, 52:55 ~ 59:02</span>
+    </p>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="pill pill-red">정체와 동기</span>
+        <h3>왜 닥터 둠이 움직이는가?</h3>
+        <p>
+          <strong>빅터 폰 둠</strong>은 국가 <strong>라트베리아</strong>의 군주이자 최고 수준의 과학 기술과 마법을 동시에 다루는 인물입니다.
+          <span class="ts-tag">52:55 ~ 53:06</span>
+        </p>
+        <p>
+          리드 리처즈와의 경쟁심·자격지심, 과거 실험 사고로 인한 상처와 가면, 그리고 ‘자신이 질서를 세우고 통치해야 세상이 제대로 돌아간다’는 확고한 신념과 원한이 얽혀 있습니다.
+          <span class="ts-tag">13:47, 53:19 ~ 53:58</span>
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="pill pill-gold">최대 미스터리</span>
+        <h3>왜 토니 스타크와 같은 배우일까?</h3>
+        <p>
+          아이언맨 토니 스타크로 사랑받았던 <strong>로버트 다우니 주니어</strong>가 닥터 둠으로 등장하면서, 두 인물의 연결고리를 두고 다양한 해석이 제기되었습니다.
+          <span class="ts-tag">54:20 ~ 54:38</span>
+        </p>
+        <p>
+          단순히 외모만 닮은 변종(우연)이라는 시각부터, 위기를 막기 위해 정반대의 극단적 선택에 이른 변종 가설, 의식 이동·운명 반전 가설, 그리고 〈엔드게임〉에서 토니 스타크가 겪은 죽음과 여파가 이야기 형성과 맞물린다는 관점까지 폭넓게 논의됩니다.
+          <span class="ts-tag">54:48 ~ 58:51</span>
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="pill pill-purple">전장과 목표</span>
+        <h3>어디서, 무엇을 두고 싸우는가?</h3>
+        <p>
+          무대는 단일 도시가 아니라 <strong>인커전으로 충돌·붕괴 위기에 놓인 여러 지구들(지구-616, 지구-828, 지구-10005 등)과 차원·시간선이 얽히는 멀티버스 전장</strong>입니다.
+          <span class="ts-tag">01:59 ~ 02:19, 10:10 ~ 10:19</span>
+        </p>
+        <p>
+          핵심 목표는 <strong>충돌로 지구가 통째로 사라지는 인커전을 막아내는 것</strong>과, 닥터 둠이 노리는 힘과 세계 재편 구도 속에서 각 진영의 영웅들이 맞서는 것입니다.
+          <span class="ts-tag">03:41 ~ 03:50, 12:45 ~ 13:56</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline-box">
+      <h3 style="font-size:1.4rem; margin-bottom:10px;">스티브 로저스 관련 이야기도 주목할 포인트 <span class="ts-tag">58:53 ~ 01:00:19</span></h3>
+      <p style="color:var(--muted); font-size:1.05rem;">
+        〈엔드게임〉에서 과거로 돌아가 페기 카터와 시간을 보냈던 스티브 로저스 역시 멀티버스·시간선 이동 및 지구-828과 얽히는 이야기 속에서 다시 언급되며, 〈둠스데이〉의 거대한 사건과 이어집니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- 7. 전 인물 도감 -->
   <section id="characters" class="container">
-    <h2 class="section-title">4. 등장인물 총출동 도감 (클릭해서 크게 보기)</h2>
-    <p class="section-sub">TV에서 카드를 누르면 엄마를 위한 쉬운 비유와 주목 포인트가 크게 열립니다.</p>
+    <div class="sec-kicker">STEP 07 • 인터랙티브 캐릭터 도감</div>
+    <h2 class="sec-title">등장인물 총정리 도감</h2>
+    <p class="sec-sub">
+      원하는 진영 버튼을 눌러 필터링해 보세요. 각 인물이 어떤 세계에 속하고, 어떤 능력과 배경을 지녔는지 한눈에 볼 수 있습니다.
+    </p>
 
-    <div class="filters" id="filters">
-      <button class="filter-btn active" data-filter="all">전체 보기</button>
-      <button class="filter-btn" data-filter="villain">최종 빌런</button>
-      <button class="filter-btn" data-filter="avengers">어벤져스</button>
-      <button class="filter-btn" data-filter="new-avengers">뉴 어벤져스(썬더볼츠)</button>
-      <button class="filter-btn" data-filter="f4">판타스틱 4</button>
-      <button class="filter-btn" data-filter="xmen">엑스맨</button>
-      <button class="filter-btn" data-filter="allies">신·조력자</button>
+    <div class="filter-bar" id="charFilters">
+      <button class="filter-btn active" data-cat="all">전체 보기</button>
+      <button class="filter-btn" data-cat="villain">닥터 둠</button>
+      <button class="filter-btn" data-cat="avengers">어벤져스(616)</button>
+      <button class="filter-btn" data-cat="new-avengers">뉴 어벤져스·조력자</button>
+      <button class="filter-btn" data-cat="xmen">엑스맨(10005)</button>
+      <button class="filter-btn" data-cat="f4">판타스틱 4(828)</button>
     </div>
 
-    <div class="char-grid" id="charGrid"></div>
+    <div class="grid-4" id="charGrid"></div>
   </section>
 
-  <!-- 유튜브 영상 가이드 -->
+  <!-- 8. 유튜브 영상 모음 -->
   <section id="videos" class="container">
-    <h2 class="section-title">5. TV 유튜브에서 같이 검색해 보면 좋은 영상 3선</h2>
-    <p class="section-sub">리모컨 음성 검색으로 아래 제목을 찾아보시면 5분 만에 분위기가 확 잡힙니다.</p>
+    <div class="sec-kicker">STEP 08 • 영상으로 함께 보기</div>
+    <h2 class="sec-title">같이 보면 좋은 유튜브 영상 모음 (15편)</h2>
+    <p class="sec-sub">
+      기준 영상(〈무비띵크〉 총정리)을 비롯해 멀티버스·인커전·로키·닥터 둠·지구별 연결·리뷰/해설까지 TV 브라우저나 모바일에서 바로 열어볼 수 있도록 모았습니다.
+    </p>
 
-    <div class="grid-3">
-      <div class="video-card">
-        <h4>① 로키 시즌 2 엔딩 명장면</h4>
-        <p>로키가 어떻게 멀티버스를 붙잡고 '이야기의 신'이 되었는지 눈으로 바로 확인할 수 있는 영상입니다.</p>
-        <div class="video-keyword">🔍 로키 시즌2 엔딩 장면</div>
-      </div>
+    <div class="grid-3" id="videoGrid"></div>
+  </section>
 
-      <div class="video-card">
-        <h4>② 닥터 둠 로다주 발표 현장</h4>
-        <p>아이언맨이었던 로버트 다우니 주니어가 녹색 망토와 가면을 쓰고 깜짝 등장해 전 세계가 열광한 현장입니다.</p>
-        <div class="video-keyword">🔍 로버트 다우니 주니어 닥터둠 발표</div>
-      </div>
+  <!-- 9. 잡지식 & 부가설명 -->
+  <section id="trivia" class="container">
+    <div class="sec-kicker">STEP 09 • 잡지식 &amp; 용어 부가설명</div>
+    <h2 class="sec-title">‘아이언밴’부터 예습 순서까지: 알아두면 재밌는 잡지식</h2>
+    <p class="sec-sub">
+      영화를 보거나 가족끼리 대화할 때 알면 더 재밌는 핵심 용어와 배경 지식을 펼침 메뉴로 정리했습니다.
+    </p>
 
-      <div class="video-card">
-        <h4>③ 어벤져스: 둠스데이 관련 예고편</h4>
-        <p>영화 개봉 전 공개된 공식 티저/예고편과 멀티버스 설명 쇼츠를 가족과 함께 미리 감상해 보세요.</p>
-        <div class="video-keyword">🔍 어벤져스 둠스데이 공식 예고편</div>
-      </div>
+    <div class="trivia-list">
+      <details class="trivia-item" open>
+        <summary>‘아이언밴’은 무슨 뜻인가요? (용어 부가설명)</summary>
+        <p>
+          ‘아이언밴’은 마블 공식 명칭이 아닙니다. 닥터 둠의 금속 갑옷·가면과 토니 스타크의 아이언맨 슈트, 혹은 썬더볼츠/어벤져스 팀명이 머릿속에서 겹쳐 들릴 때 생기는 혼동일 수 있습니다. <strong>닥터 둠(빅터 폰 둠)</strong>은 첨단 과학 갑옷과 마법을 함께 다루는 독립된 군주 캐릭터이며, 가면은 본래 코믹스 설정상 실험 사고로 입은 흉터를 가리는 상징이기도 합니다. <span class="ts-tag">52:55 ~ 53:28</span>
+        </p>
+      </details>
+
+      <details class="trivia-item" open>
+        <summary>‘썬더볼츠*’ 뒤에 붙은 별표(*)의 의미는?</summary>
+        <p>
+          썬더볼츠 팀이 훗날 <strong>‘뉴 어벤져스’</strong>라는 이름으로 묶이게 되는 전개와 맞닿아 있습니다. 발렌티나 알레그라 드 폰테인의 계획 속에서 시작된 이 팀은 서로를 구하며 독자적인 팀 색깔을 갖게 됩니다. <span class="ts-tag">22:56 ~ 23:19</span>
+        </p>
+      </details>
+
+      <details class="trivia-item">
+        <summary>원래 빌런은 캉이었는데 왜 닥터 둠으로 바뀌었나요?</summary>
+        <p>
+          멀티버스 사가 초기 구상에서는 정복자 캉의 수많은 변종들이 큰 축으로 거론되었으나, 배우 문제로 계획이 조정되면서 <strong>로버트 다우니 주니어가 연기하는 닥터 둠</strong>이 전면에 배치되고 기존 <strong>인커전</strong> 설정이 중심 이야기로 이어졌습니다. <span class="ts-tag">09:30 ~ 10:09</span>
+        </p>
+      </details>
+
+      <details class="trivia-item">
+        <summary>왜 자꾸 ‘인커전’을 막는 게 목표라고 하나요?</summary>
+        <p>
+          두 우주의 지구가 충돌하면 양쪽 모두 멸망할 수 있기 때문입니다. 단순히 싸움에서 이기는 것을 넘어, 차원 충돌과 시간선 붕괴를 막아야 세계 자체가 살아남을 수 있습니다. <span class="ts-tag">02:08 ~ 03:50</span>
+        </p>
+      </details>
+
+      <details class="trivia-item">
+        <summary>엑스맨 배우들이 다시 모이는 게 왜 특별할까요?</summary>
+        <p>
+          약 20년 넘게 이어져 온 폭스 엑스맨 시리즈의 주요 배우들이 다시 모여, 과거 시리즈에서 미처 완결되지 못했던 캐릭터 서사와 인물 관계(예: 찰스 자비에와 에릭 렌셔의 체스 구도, 사이클롭스의 활약 등)를 큰 무대에서 다시 비춘다는 점이 큰 의미를 갖습니다. <span class="ts-tag">34:57 ~ 35:06, 42:01 ~ 44:07, 48:53 ~ 49:13</span>
+        </p>
+      </details>
+
+      <details class="trivia-item">
+        <summary>바쁜 가족을 위한 예습 추천 순서는?</summary>
+        <p>
+          시간이 많지 않다면 <strong>〈로키〉 시즌 1·2, 〈썬더볼츠*〉, 〈판타스틱 4〉</strong> 흐름을 중심으로 짚어보는 것이 효율적이고, 여유가 있다면 〈닥터 스트레인지: 대혼돈의 멀티버스〉, 〈데드풀과 울버린〉, 엑스맨 시리즈 등을 함께 참고하면 세계관 연결이 훨씬 선명해집니다. <span class="ts-tag">01:00:28 ~ 01:00:55</span>
+        </p>
+      </details>
+    </div>
+
+    <div class="table-wrap" style="margin-top:28px;">
+      <table>
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>핵심 키워드</th>
+            <th>가족 시청용 한마디</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>위기</strong></td>
+            <td>인커전 (Incursion)</td>
+            <td>두 평행우주의 지구가 부딪쳐 함께 사라지는 대재앙</td>
+          </tr>
+          <tr>
+            <td><strong>메인 지구</strong></td>
+            <td>지구-616</td>
+            <td>우리가 오랫동안 봐온 어벤져스 본진 세계</td>
+          </tr>
+          <tr>
+            <td><strong>레트로 지구</strong></td>
+            <td>지구-828</td>
+            <td>1960년대 감성의 판타스틱 4와 닥터 둠 접점 세계</td>
+          </tr>
+          <tr>
+            <td><strong>돌연변이 지구</strong></td>
+            <td>지구-10005</td>
+            <td>프로페서 X, 매그니토, 사이클롭스 등 엑스맨 세계</td>
+          </tr>
+          <tr>
+            <td><strong>시간선 수호자</strong></td>
+            <td>로키 (이야기의 신)</td>
+            <td>수많은 멀티버스 시간선을 붙잡고 지탱하는 존재</td>
+          </tr>
+          <tr>
+            <td><strong>핵심 빌런</strong></td>
+            <td>닥터 둠 (빅터 폰 둠)</td>
+            <td>과학과 마법을 모두 갖춘 라트베리아 군주 (로버트 다우니 주니어)</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
-  <footer class="container">
-    어벤져스: 둠스데이 가족 관람용 TV 가이드 • 즐거운 영화 관람 되세요!
+  <footer>
+    어벤져스: 둠스데이 가족 TV 가이드 • 멀티버스 · 인커전 · 지구 616/828/10005 · 등장인물 · 로키 · 닥터 둠 총정리
   </footer>
-
-  <!-- 상세 모달 -->
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal">
-      <button class="modal-close" id="modalClose" aria-label="닫기">×</button>
-      <div id="modalIcon" style="font-size:3rem; margin-bottom:10px;"></div>
-      <h3 id="modalName"></h3>
-      <div class="team-label" id="modalTeam"></div>
-      <p id="modalDesc"></p>
-      <div class="analogy-box" id="modalAnalogy"></div>
-    </div>
-  </div>
 
   <script>
     const characters = [
       {
         name: "닥터 둠 (빅터 폰 둠)",
-        team: "최종 빌런",
-        category: "villain",
+        role: "최상급 빌런 • 라트베리아 군주",
+        cat: "villain",
         icon: "🎭",
-        short: "로버트 다우니 주니어가 연기하는 천재 과학자이자 마법사.",
-        desc: "아이언맨으로 유명했던 배우 '로버트 다우니 주니어'가 이번에는 절대 악역 닥터 둠으로 돌아옵니다. 최첨단 갑옷과 강력한 흑마법을 동시에 다루는 최강의 빌런입니다.",
-        analogy: "💡 엄마를 위한 비유: '아이언맨'과 '닥터 스트레인지'를 합쳐놓은 천재인데, 이번엔 악당 쪽 보스예요!"
+        universe: "지구-828 접점 / 멀티버스 중심",
+        did: "리드 리처즈와 맞먹는 과학 지능과 최상급 마법을 동시에 갖추었으며, 라트베리아를 통치하는 군주입니다. 과거 실험 사고의 상처와 가면, 리드에 대한 경쟁심, 그리고 자신이 질서를 세워야 한다는 신념으로 움직입니다.",
+        mom: "아이언맨을 연기했던 로버트 다우니 주니어가 악당 보스 ‘닥터 둠’으로 돌아온다는 점이 가장 큰 화제예요!"
       },
       {
-        name: "캡틴 아메리카 (샘 윌슨)",
-        team: "어벤져스 (지구-616)",
-        category: "avengers",
-        icon: "🛡️",
-        short: "스티브 로저스의 방패를 이어받은 새로운 리더.",
-        desc: "초능력은 없지만 날개 달린 슈트와 불굴의 의지로 어벤져스를 다시 이끄는 든든한 대장입니다.",
-        analogy: "💡 엄마를 위한 비유: 옛날 캡틴(스티브)의 믿음직한 후배가 물려받은 반장 자리!"
-      },
-      {
-        name: "토르",
-        team: "어벤져스 (지구-616)",
-        category: "avengers",
+        name: "토르 (Thor)",
+        role: "천둥의 신 • 딸 러브의 아빠",
+        cat: "avengers",
         icon: "⚡",
-        short: "번개를 다루는 아스가르드의 신이자 로키의 형.",
-        desc: "강력한 도끼 스톰브레이커를 들고 싸우는 천둥의 신입니다. 멀티버스를 지탱하는 동생 로키와 다시 엮일지가 큰 기대 포인트예요.",
-        analogy: "💡 엄마를 위한 비유: 망치·도끼 들고 번개 쏘는 근육질 형! 동생 로키 때문에 마음고생이 많아요."
+        universe: "지구-616",
+        did: "〈엔드게임〉 이후 왕위를 발키리에게 넘기고 우주로 떠나 신 도살자 고르와 맞섰고, 마이티 토르(제인 포스터)의 이별과 고르의 딸 ‘러브’를 거두며 아빠가 되었습니다.",
+        mom: "번개 도끼를 휘두르는 천둥의 신이자, 이제 딸 ‘러브’를 챙기는 아빠예요."
       },
       {
-        name: "앤트맨 (스콧 랭)",
-        team: "어벤져스 (지구-616)",
-        category: "avengers",
-        icon: "🐜",
-        short: "몸을 개미만큼 작게, 건물만큼 크게 바꾸는 아빠 히어로.",
-        desc: "유쾌하고 가족을 사랑하는 히어로로, 작은 크기와 양자 세계 지식을 활용해 위기마다 큰 역할을 합니다.",
-        analogy: "💡 엄마를 위한 비유: 딸바보 개그맨 같은 아빠인데, 버튼 하나로 거인도 됐다가 개미도 돼요."
+        name: "샘 윌슨 (캡틴 아메리카)",
+        role: "두 번째 캡틴 아메리카",
+        cat: "avengers",
+        icon: "🛡️",
+        universe: "지구-616",
+        did: "스티브 로저스의 방패와 신념을 이어받아 초능력·혈청 없이 날개와 방패로 싸우는 캡틴 아메리카가 되었고, 〈브레이브 뉴 월드〉에서 대통령 로스 장군과의 갈등 및 아다만티움 이슈를 겪었습니다.",
+        mom: "초능력 없이도 용기와 방패로 옛날 캡틴의 자리를 이어받은 새 리더예요."
       },
       {
-        name: "닥터 스트레인지",
-        team: "어벤져스 / 신·조력자",
-        category: "allies",
-        icon: "🔮",
-        short: "차원의 문을 열고 마법을 쓰는 최고 마법사.",
-        desc: "인커전과 멀티버스 문제를 가장 잘 알고 있는 인물 중 하나입니다.",
-        analogy: "💡 엄마를 위한 비유: 손으로 주황색 불꽃 동그라미 그려서 어디든 순간이동 시켜주는 천재 의사 출신 마법사!"
+        name: "호아킨 토레스 (팔콘)",
+        role: "새로운 팔콘",
+        cat: "avengers",
+        icon: "🦅",
+        universe: "지구-616",
+        did: "샘 윌슨이 캡틴 아메리카로 올라서면서 비게 된 팔콘의 역할을 이어받은 차세대 히어로입니다.",
+        mom: "샘이 캡틴이 되면서 그 자리에 남은 ‘팔콘’ 날개를 물려받은 후배예요."
       },
       {
-        name: "샹치",
-        team: "어벤져스 (지구-616)",
-        category: "avengers",
-        icon: "💍",
-        short: "신비한 팔찌 '텐 링즈'를 쓰는 무술 달인.",
-        desc: "화려한 맨몸 액션과 엄청난 에너지를 내뿜는 10개의 링으로 전투를 이끕니다.",
-        analogy: "💡 엄마를 위한 비유: 엄청난 에너지를 내는 팔찌 10개를 차고 무술하는 젊은 고수!"
+        name: "버키 반즈 (윈터 솔저)",
+        role: "뉴 어벤져스 합류 • 속죄의 전사",
+        cat: "new-avengers",
+        icon: "🦾",
+        universe: "지구-616",
+        did: "금속 왼팔과 오랜 세월의 기억을 안고 속죄의 길을 걸어왔으며, 발렌티나의 불법 실험을 추적하다 옐레나의 팀과 합류해 뉴 어벤져스의 일원이 됩니다.",
+        mom: "금속 왼팔을 가진 캡틴의 오랜 친구로, 과거를 딛고 새 팀에 합류해요."
       },
       {
-        name: "블랙 팬서 (슈리)",
-        team: "어벤져스 / 와칸다",
-        category: "allies",
+        name: "옐레나 벨로바",
+        role: "썬더볼츠 / 뉴 어벤져스 핵심 인물",
+        cat: "new-avengers",
+        icon: "🗡️",
+        universe: "지구-616",
+        did: "블랙 위도우 나타샤의 동생으로 레드 룸 암살자 훈련을 거쳤으며, 언니를 잃은 아픔 속에서 썬더볼츠 동료들과 함께하며 뉴 어벤져스 중심에 섭니다.",
+        mom: "블랙 위도우의 동생이자 거친 팀을 이끄는 핵심 인물이에요."
+      },
+      {
+        name: "레드 가디언 (알렉세이)",
+        role: "옐레나의 양아버지 • 소련판 슈퍼솔저",
+        cat: "new-avengers",
+        icon: "🐻",
+        universe: "지구-616",
+        did: "과거 소련의 슈퍼솔저로 활약했던 인물로, 썬더볼츠/뉴 어벤져스에서 묵직한 힘과 유쾌한 분위기를 담당합니다.",
+        mom: "옐레나의 양아버지 같은 존재로, 듬직하고 유쾌한 아저씨예요."
+      },
+      {
+        name: "존 워커 (U.S. 에이전트)",
+        role: "전직 캡틴 지명자 • 썬더볼츠/뉴 어벤져스",
+        cat: "new-avengers",
+        icon: "🎖️",
+        universe: "지구-616",
+        did: "한때 정부에 의해 캡틴 아메리카로 임명되었다가 혈청 부작용과 폭주 끝에 자격을 잃은 뒤, 썬더볼츠 멤버들과 함께하며 새로운 길을 찾습니다.",
+        mom: "한때 정부에서 뽑았던 ‘가짜/전직 캡틴’ 출신이지만, 팀과 함께하며 달라져요."
+      },
+      {
+        name: "고스트 (에이바 스타)",
+        role: "물질 투과 능력자 • 썬더볼츠/뉴 어벤져스",
+        cat: "new-avengers",
+        icon: "👻",
+        universe: "지구-616",
+        did: "양자 불안정과 몸을 통과시키는 능력을 지녔으며, 썬더볼츠를 거치며 타인을 구하는 선택을 하게 됩니다.",
+        mom: "벽이나 물체를 통과할 수 있는 능력을 가진 팀원이에요."
+      },
+      {
+        name: "센트리 / 보이드 (밥)",
+        role: "최상급 파워 & 어둠의 괴물 ‘보이드’",
+        cat: "new-avengers",
+        icon: "☀️",
+        universe: "지구-616",
+        did: "발렌티나의 실험으로 탄생한 압도적 강자 ‘밥(센트리)’이지만, 내면에 우울과 어둠이 투영된 괴물 ‘보이드’를 품고 있어 위험성을 안고 있습니다.",
+        mom: "하늘을 날고 엄청난 힘을 쓰지만, 마음속 어둠이 폭발하면 큰일 나는 인물이에요."
+      },
+      {
+        name: "발렌티나 알레그라 드 폰테인",
+        role: "CIA 국장 • 힘과 조직의 조율자",
+        cat: "new-avengers",
+        icon: "🗂️",
+        universe: "지구-616",
+        did: "초인적 힘과 자원을 통제·관리하려는 신념을 지닌 인물로, CIA 국장 위치에서 썬더볼츠를 ‘뉴 어벤져스’로 엮어냅니다.",
+        mom: "뒤에서 여러 사건과 팀을 엮어내는 정장 차림의 핵심 실세예요."
+      },
+      {
+        name: "슈리 (블랙 팬서)",
+        role: "새로운 블랙 팬서 • 와칸다의 과학자",
+        cat: "avengers",
         icon: "🐆",
-        short: "첨단 국가 와칸다의 여왕이자 천재 과학자.",
-        desc: "전설의 금속 비브라늄 슈트를 입고 지성과 민첩함으로 나라와 지구를 지킵니다.",
-        analogy: "💡 엄마를 위한 비유: 세계에서 제일 기술 좋은 나라의 똑똑한 공주님이자 흑표범 슈트 전사!"
+        universe: "지구-616",
+        did: "오빠 티찰라를 떠나보낸 슬픔과 죄책감 속에서 새로운 블랙 팬서가 되었고, 티찰라의 아들 존재도 드러나며 와칸다의 미래를 지킵니다.",
+        mom: "와칸다의 똑똑한 동생이자 이제는 직접 블랙 팬서 슈트를 입는 전사예요."
       },
       {
-        name: "네이머",
-        team: "탈로칸 (조력자)",
-        category: "allies",
+        name: "음바쿠 & 네이머",
+        role: "자바리 부족 지도자 & 탈로칸의 왕",
+        cat: "new-avengers",
         icon: "🌊",
-        short: "발목에 날개가 달린 바다 밑 제국의 왕.",
-        desc: "강력한 힘과 바다 군대를 이끄는 인물로, 지상 세계와 협력하기도 하고 충돌하기도 합니다.",
-        analogy: "💡 엄마를 위한 비유: 바다 속 숨겨진 왕국을 다스리는 강력한 아쿠아맨 스타일의 왕!"
+        universe: "지구-616",
+        did: "음바쿠는 와칸다의 든든한 축이자 왕위 구도와 맞닿아 있고, 네이머는 발목 날개와 수중 능력을 지닌 돌연변이이자 해저 왕국 탈로칸의 왕입니다.",
+        mom: "음바쿠는 믿음직한 와칸다의 거인 전사, 네이머는 바다 밑 왕국의 왕이에요."
       },
       {
-        name: "옐레나 벨로바 & 버키",
-        team: "뉴 어벤져스 (썬더볼츠)",
-        category: "new-avengers",
-        icon: "⭐",
-        short: "거친 과거를 가진 실전 최강 스파이·특수부대 팀.",
-        desc: "블랙 위도우의 동생 옐레나, 캡틴 아메리카의 절친 버키(윈터 솔져), 레드 가디언 등이 뭉친 거침없는 팀입니다.",
-        analogy: "💡 엄마를 위한 비유: 착한 모범생 어벤져스와 달리, 산전수전 다 겪은 '특수요원 아저씨·언니들' 모임!"
+        name: "앤트맨 (스콧 랭) & 샹치",
+        role: "양자 영역 히어로 & 텐 링즈 무술가",
+        cat: "avengers",
+        icon: "💍",
+        universe: "지구-616",
+        did: "스콧 랭은 양자 영역에서 캉의 변종과 싸운 뒤 딸 캐시와 함께하며, 샹치는 천년 역사의 무기 텐 링즈에서 나오는 우주 신호 떡밥을 안고 있습니다.",
+        mom: "몸 크기를 조절하는 앤트맨과 신비한 팔찌 ‘텐 링즈’를 쓰는 샹치예요."
       },
       {
-        name: "판타스틱 4 (지구-828)",
-        team: "판타스틱 4",
-        category: "f4",
-        icon: "4️⃣",
-        short: "우주 가족 히어로 4인방 (고무인간·투명·불꽃·돌덩이).",
-        desc: "리드 리처즈(천재 과학자·고무몸), 수 스톰(투명·방어막), 조니 스톰(불꽃 인간), 벤 그림(괴력 바위인간)으로 이루어진 가족 팀입니다.",
-        analogy: "💡 엄마를 위한 비유: 초능력 가진 가족끼리 뭉쳐서 우주 괴물과 싸우는 원조 히어로 패밀리!"
-      },
-      {
-        name: "엑스맨 (지구-10005)",
-        team: "엑스맨",
-        category: "xmen",
-        icon: "✖️",
-        short: "눈에서 레이저, 금속 조종, 마음 읽기 등 돌연변이 군단.",
-        desc: "프로페서 X(텔레파시), 매그니토(금속 조종), 사이클롭스(눈 레이저), 나이트크롤러 등 전설적인 멤버들이 대거 합류합니다.",
-        analogy: "💡 엄마를 위한 비유: 옛날 영화에서 보던 '초능력 학교' 졸업생들이 이번 영화에서 한꺼번에 우정 출연해요!"
-      },
-      {
-        name: "로키",
-        team: "신·조력자 (멀티버스)",
-        category: "allies",
+        name: "로키 (이야기의 신)",
+        role: "멀티버스 시간선 수호자",
+        cat: "new-avengers",
         icon: "🌳",
-        short: "모든 우주의 시간선을 두 손으로 지탱하는 '이야기의 신'.",
-        desc: "장난의 신에서 이제는 온 우주를 지키는 가장 숭고한 존재가 되었습니다. 둠스데이 스토리의 핵심 열쇠를 쥐고 있습니다.",
-        analogy: "💡 엄마를 위한 비유: 사고뭉치 막내아들이 철들어서 이제 온 집안(우주) 기둥을 혼자 떠받치고 있어요!"
+        universe: "멀티버스 / 시간선의 중심",
+        did: "〈로키〉 시즌 2 결말에서 수많은 평행우주 시간선들을 직접 손으로 붙잡아 하나의 거대한 나무처럼 지탱하는 ‘이야기의 신’이 되었습니다.",
+        mom: "장난꾸러기 동생에서 이제 수많은 평행우주 시간선을 떠받치는 핵심 존재가 되었어요."
+      },
+      {
+        name: "프로페서 X · 매그니토 · 사이클롭스",
+        role: "엑스맨 핵심 리더 & 돌연변이 군단",
+        cat: "xmen",
+        icon: "✖️",
+        universe: "지구-10005",
+        did: "텔레파시의 찰스 자비에, 금속·자기장의 에릭 렌셔(매그니토), 눈에서 옵틱 블라스트를 쏘는 사이클롭스 등 오리지널 엑스맨 핵심 인물들이 집결합니다.",
+        mom: "마음을 읽는 교수님, 쇠를 다루는 매그니토, 눈에서 빛을 쏘는 사이클롭스가 엑스맨의 주축이에요."
+      },
+      {
+        name: "미스틱 · 나이트크롤러 · 비스트 · 갬빗",
+        role: "엑스맨 돌연변이 동료들",
+        cat: "xmen",
+        icon: "🌀",
+        universe: "지구-10005",
+        did: "변신 능력의 미스틱, 순간이동의 나이트크롤러, 지성과 야성미의 비스트, 운동 에너지 폭발의 갬빗이 합류해 엑스맨 진영의 깊이를 더합니다.",
+        mom: "모습을 바꾸거나 순간이동하고, 카드로 폭발을 일으키는 돌연변이 동료들이에요."
+      },
+      {
+        name: "리드 · 수 · 조니 · 벤 (판타스틱 4)",
+        role: "지구-828의 대표 가족 히어로 팀",
+        cat: "f4",
+        icon: "4️⃣",
+        universe: "지구-828",
+        did: "고무 몸과 천재 지능의 리드 리처즈, 투명·포스필드의 수 스톰, 불꽃 비행의 조니 스톰, 바위 괴력의 벤 그림이 한 가족처럼 뭉쳐 싸우며 아이 프랭클린 리처즈와 이어집니다.",
+        mom: "늘어나고, 투명해지고, 불을 내뿜고, 바위처럼 단단한 4인 가족 영웅 팀이에요."
       }
     ];
 
-    const charGrid = document.getElementById('charGrid');
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const modalBackdrop = document.getElementById('modalBackdrop');
-    const modalClose = document.getElementById('modalClose');
+    const videos = [
+      {
+        title: "이건 꼭 보고 가세요. ≪어벤져스: 둠스데이≫ 보기 전 꼭 봐야할 필수 내용 + 엔드게임 이후 모든 스토리 & 캐릭터 개념 총정리",
+        channel: "무비띵크_Movie Think",
+        tag: "기준 총정리 영상 (1시간 2분)",
+        desc: "인커전, 멀티버스, 지구들, 로키, 닥터 둠, 그리고 엔드게임 이후 주요 캐릭터 행적까지 길고 상세하게 정리한 핵심 영상입니다.",
+        url: "http://www.youtube.com/watch?v=LMtoL902Ddo"
+      },
+      {
+        title: "[어벤져스: 둠스데이] '둠의 심판' 예고편",
+        channel: "MarvelKorea",
+        tag: "공식 예고편",
+        desc: "닥터 둠의 존재감과 영화의 무게감을 공식 영상으로 확인할 수 있습니다.",
+        url: "http://www.youtube.com/watch?v=Bk6DeEedYGs"
+      },
+      {
+        title: "≪어벤져스: 둠스데이≫ 스포일러 리뷰 & 떡밥 총정리",
+        channel: "무비띵크_Movie Think",
+        tag: "리뷰 & 떡밥 분석",
+        desc: "영화의 주요 전개와 로키·TVA·라트베리아·쿠키 영상 연결 포인트를 짚어봅니다.",
+        url: "http://www.youtube.com/watch?v=4dSnwp8xnGs"
+      },
+      {
+        title: "어벤져스 둠스데이 결말 해설｜지구를 지운 5번의 결정",
+        channel: "서하핑",
+        tag: "결말·선택 해설",
+        desc: "지구-616, 828, 10005와 주요 인물들의 선택이 어떤 결과로 이어졌는지 순서대로 따라갑니다.",
+        url: "http://www.youtube.com/watch?v=nipfn3i5Py4"
+      },
+      {
+        title: "어벤져스 둠스데이 쿠키 2개 해석｜일반관에선 못 본 두 번째 쿠키",
+        channel: "서하핑",
+        tag: "쿠키 영상 해설",
+        desc: "쿠키 영상 두 장면의 의미와 다음 이야기(시크릿 워즈)로 이어지는 단서를 살핍니다.",
+        url: "http://www.youtube.com/watch?v=-Zzn8vvhkUc"
+      },
+      {
+        title: "왜 하필 그 이름이었을까? 《어벤져스: 둠스데이》 결말과 쿠키 해석 & 시크릿 워즈 떡밥 총정리",
+        channel: "DOCLIP :: 두클립",
+        tag: "결말·시크릿 워즈 연결",
+        desc: "제목의 의미와 결말·쿠키 영상, 향후 시크릿 워즈로 넘어가는 떡밥을 정리합니다.",
+        url: "http://www.youtube.com/watch?v=lIZVHmbKE0k"
+      },
+      {
+        title: "충격적이다, 여러모로..💥 《어벤져스: 둠스데이》 리뷰 (스포 최소)",
+        channel: "기묘한 케이지",
+        tag: "감상 리뷰",
+        desc: "영화의 장단점과 특징을 관람 관점에서 정리한 리뷰 영상입니다.",
+        url: "http://www.youtube.com/watch?v=hqZKZghVO40"
+      },
+      {
+        title: "영화 《어벤져스: 둠스데이》 쿠키·결말 해설｜쿠키 몇 개? 무슨 뜻? 다음 편까지 — 6분 정리 (스포 있음)",
+        channel: "쬼툰",
+        tag: "6분 요약 해설",
+        desc: "쿠키와 결말 포인트, 시크릿 워즈로 이어지는 숙제를 6분 분량으로 빠르게 정리합니다.",
+        url: "http://www.youtube.com/watch?v=K7wOp8K1bkU"
+      },
+      {
+        title: "《어벤져스: 둠스데이》보기전 반드시 알아야 할 세계관 총정리",
+        channel: "무비인사이드 - Movie Inside",
+        tag: "초보자 세계관 가이드",
+        desc: "멀티버스 시작부터 닥터 둠과 다른 우주의 연결까지 초보자 눈높이로 정리합니다.",
+        url: "http://www.youtube.com/watch?v=ltAdkjR_7Vc"
+      },
+      {
+        title: "어벤져스 둠스데이 보기 전, 9분이면 끝｜닥터 둠·멀티버스 세계관 총정리",
+        channel: "오브더시네",
+        tag: "9분 세계관 요약",
+        desc: "짧은 시간 안에 닥터 둠과 멀티버스 흐름을 훑어보기에 좋습니다.",
+        url: "http://www.youtube.com/watch?v=gj7nG4YO3TY"
+      },
+      {
+        title: "어벤져스: 둠스데이 보기 전 모르면 100% 헷갈리는 핵심 3가지 | 3개의 지구·인커전·닥터 둠 1분 정리",
+        channel: "HOWTODO 하우투두 | 알고보면",
+        tag: "1분 핵심 요약",
+        desc: "3개의 지구, 인커전, 닥터 둠을 1분 만에 핵심만 짚어줍니다.",
+        url: "http://www.youtube.com/watch?v=AY2hxvQMlBw"
+      },
+      {
+        title: "둠스데이에서 토르와 초면인 '다른 우주' 총정리",
+        channel: "무비체인",
+        tag: "지구-10005 · 828 · 616",
+        desc: "엑스맨, 닥터 둠·판타스틱 4, 어벤져스가 각각 어느 지구에서 모였는지 정리합니다.",
+        url: "http://www.youtube.com/watch?v=gwO6UVwpbys"
+      },
+      {
+        title: "닥터 둠이 지구-616 어벤져스만 모으는 이유",
+        channel: "김동댕",
+        tag: "지구-616 & 닥터 둠",
+        desc: "닥터 둠의 행보와 지구-616 어벤져스 진영의 관계를 짧게 살펴봅니다.",
+        url: "http://www.youtube.com/watch?v=aq4YQ1EKx54"
+      },
+      {
+        title: "로다주의 닥터 둠은 도대체 얼마나 강할까? 둠의 인생 총정리",
+        channel: "B Man 삐맨",
+        tag: "닥터 둠 인생·능력",
+        desc: "닥터 둠의 능력과 서사, 캉에서 둠으로 이어지는 흐름을 이해하기 좋습니다.",
+        url: "http://www.youtube.com/watch?v=jRCwmEY-9Ms"
+      },
+      {
+        title: "로키만 멀티버스의 왕좌에 앉은 이유",
+        channel: "무비체인",
+        tag: "로키 & 멀티버스",
+        desc: "로키가 모든 시간선을 떠받치는 위치에 서게 된 맥락을 빠르게 보여줍니다.",
+        url: "http://www.youtube.com/watch?v=exYP1aZDowQ"
+      },
+      {
+        title: "모든 것들이 멸망해버리는 마블의 최종 엔딩.. ≪어벤져스: 시크릿 워즈≫ 스토리 완벽 요약 & 2025 MCU 상황 업데이트 버전 총정리",
+        channel: "무비띵크_Movie Think",
+        tag: "시크릿 워즈 & 로키 역할",
+        desc: "멀티버스 충돌 이후 시크릿 워즈 구도와 둠의 의도, 로키의 역할을 미리 그려볼 수 있습니다.",
+        url: "http://www.youtube.com/watch?v=X3ZWutueBQQ"
+      }
+    ];
 
-    function renderCharacters(filter = 'all') {
-      charGrid.innerHTML = '';
-      const filtered = filter === 'all'
-        ? characters
-        : characters.filter(c => c.category === filter);
+    const charGrid = document.getElementById("charGrid");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const videoGrid = document.getElementById("videoGrid");
 
-      filtered.forEach(c => {
-        const card = document.createElement('div');
-        card.className = 'char-card';
+    function renderChars(filter = "all") {
+      charGrid.innerHTML = "";
+      const list = filter === "all" ? characters : characters.filter((c) => c.cat === filter);
+
+      list.forEach((c) => {
+        const card = document.createElement("div");
+        card.className = "char-card";
         card.innerHTML = `
           <div>
-            <div class="char-icon">${c.icon}</div>
-            <div class="char-name">${c.name}</div>
-            <div class="char-team">${c.team}</div>
-            <div class="char-short">${c.short}</div>
+            <div class="char-top">
+              <div class="char-avatar">${c.icon}</div>
+              <div>
+                <div class="char-name">${c.name}</div>
+                <div class="char-role">${c.role}</div>
+              </div>
+            </div>
+            <div class="char-body">
+              <p><strong>소속 세계:</strong> ${c.universe}</p>
+              <p>${c.did}</p>
+            </div>
           </div>
-          <div class="char-more">눌러서 쉬운 비유 보기 →</div>
+          <div class="mom-box" style="margin-top:12px;">
+            <strong>💡 엄마 설명:</strong> ${c.mom}
+          </div>
         `;
-        card.addEventListener('click', () => openModal(c));
         charGrid.appendChild(card);
       });
     }
 
-    function openModal(c) {
-      document.getElementById('modalIcon').textContent = c.icon;
-      document.getElementById('modalName').textContent = c.name;
-      document.getElementById('modalTeam').textContent = c.team;
-      document.getElementById('modalDesc').textContent = c.desc;
-      document.getElementById('modalAnalogy').textContent = c.analogy;
-      modalBackdrop.classList.add('open');
-    }
-
-    modalClose.addEventListener('click', () => modalBackdrop.classList.remove('open'));
-    modalBackdrop.addEventListener('click', (e) => {
-      if (e.target === modalBackdrop) modalBackdrop.classList.remove('open');
-    });
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderCharacters(btn.dataset.filter);
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderChars(btn.dataset.cat);
       });
     });
 
-    renderCharacters();
+    function renderVideos() {
+      videoGrid.innerHTML = "";
+      videos.forEach((v) => {
+        const card = document.createElement("div");
+        card.className = "video-card";
+        card.innerHTML = `
+          <div>
+            <div class="video-meta">${v.tag} • ${v.channel}</div>
+            <h4>${v.title}</h4>
+            <p>${v.desc}</p>
+          </div>
+          <a class="video-link" href="${v.url}" target="_blank" rel="noopener noreferrer">
+            유튜브에서 보기 (${v.url})
+          </a>
+        `;
+        videoGrid.appendChild(card);
+      });
+    }
+
+    renderChars("all");
+    renderVideos();
   </script>
 </body>
 </html>
