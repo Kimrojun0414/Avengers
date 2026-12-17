@@ -3,409 +3,765 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4×4 게임 & 스튜디오 허브</title>
+  <title>어벤져스: 둠스데이 완전 정복 (가족 TV 가이드)</title>
   <style>
     :root {
-      --bg: #070b14;
-      --panel: rgba(15, 23, 42, 0.82);
-      --card: rgba(20, 31, 56, 0.78);
-      --border: rgba(148, 163, 184, 0.2);
-      --glow: rgba(56, 189, 248, 0.45);
-      --text: #f8fafc;
-      --sub: #94a3b8;
-      --cyan: #38bdf8;
-      --purple: #a855f7;
+      --bg: #070b0e;
+      --surface: #11181f;
+      --surface-2: #18222c;
+      --text: #f3f6f8;
+      --muted: #9fb0be;
+      --accent: #10b981; /* 둠 그린 */
+      --gold: #f59e0b;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --border: rgba(255, 255, 255, 0.1);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
     }
 
     body {
-      min-height: 100vh;
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 36%),
-        radial-gradient(circle at 85% 18%, rgba(168, 85, 247, 0.14), transparent 38%),
-        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.08), transparent 42%);
-      padding: 28px 18px 56px;
+      line-height: 1.65;
+      padding-bottom: 80px;
     }
 
-    .wrap {
-      max-width: 980px;
+    /* 상단 네비게이션 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 11, 14, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
       margin: 0 auto;
-    }
-
-    .top-bar {
+      padding: 16px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px 22px;
-      backdrop-filter: blur(14px);
-      margin-bottom: 22px;
     }
 
-    .title-group h1 {
-      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
-      font-weight: 900;
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
       letter-spacing: -0.02em;
     }
 
-    .title-group p {
-      font-size: 0.88rem;
-      color: var(--sub);
-      margin-top: 4px;
+    .logo span {
+      color: var(--text);
     }
 
-    .controls {
+    nav {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
-      align-items: center;
     }
 
-    .chip-btn {
-      background: rgba(30, 41, 59, 0.8);
-      border: 1px solid var(--border);
-      border-radius: 999px;
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 600;
       padding: 8px 14px;
-      font-size: 0.82rem;
+      border-radius: 999px;
+      transition: all 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* 공통 섹션 */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      font-size: 1.2rem;
+      color: var(--muted);
+      margin-bottom: 36px;
+    }
+
+    /* 히어로 섹션 */
+    .hero {
+      padding: 96px 24px 72px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.22), transparent 60%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 1rem;
       font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
-      transition: all 0.18s ease;
+      margin-bottom: 24px;
     }
 
-    .chip-btn:hover,
-    .chip-btn.active {
-      border-color: var(--cyan);
-      color: var(--cyan);
-      background: rgba(56, 189, 248, 0.14);
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 20px;
     }
 
-    .search-input {
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 0.85rem;
-      color: var(--text);
-      outline: none;
-      width: 170px;
+    .hero h1 span {
+      color: var(--accent);
     }
 
-    .search-input:focus {
-      border-color: var(--cyan);
+    .hero p {
+      max-width: 820px;
+      margin: 0 auto 36px;
+      font-size: 1.35rem;
+      color: var(--muted);
     }
 
-    .grid-4x4 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .tile {
+    .hero-actions {
       display: flex;
-      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      gap: 10px;
-      min-height: 158px;
-      padding: 18px 12px;
-      border-radius: 20px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      text-decoration: none;
-      color: var(--text);
-      cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .tile:hover:not(.empty) {
-      transform: translateY(-4px);
-      border-color: var(--glow);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    .tile:active:not(.empty) {
-      transform: scale(0.97);
-    }
-
-    .tile-num {
-      position: absolute;
-      top: 10px;
-      left: 12px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--sub);
-    }
-
-    .tile-badge {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      font-size: 0.66rem;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 1.1rem;
       font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--cyan);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, opacity 0.15s;
     }
 
-    .icon-box {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #04110b;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* 카드 그리드 */
+    .grid-2 {
       display: grid;
-      place-items: center;
-      font-size: 1.8rem;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(168, 85, 247, 0.18));
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
     }
 
-    .tile-title {
-      font-size: 0.94rem;
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag-green { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+    .tag-gold { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    .tag-red { background: rgba(239, 68, 68, 0.18); color: #f87171; }
+    .tag-blue { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
+
+    .card h3 {
+      font-size: 1.55rem;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      font-size: 1.12rem;
+      color: var(--muted);
+    }
+
+    .analogy-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 4px solid var(--gold);
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    /* 로키 특별 섹션 */
+    .loki-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(17, 24, 31, 0.95));
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 24px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      align-items: center;
+    }
+
+    .loki-emoji {
+      font-size: 5rem;
+      text-align: center;
+    }
+
+    .loki-box h3 {
+      font-size: 2rem;
+      color: #34d399;
+      margin-bottom: 12px;
+    }
+
+    .loki-box p {
+      font-size: 1.18rem;
+      margin-bottom: 12px;
+    }
+
+    /* 캐릭터 필터 */
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #04110b;
+      border-color: var(--accent);
+    }
+
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .char-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .char-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .char-icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    .char-name {
+      font-size: 1.4rem;
       font-weight: 800;
-      line-height: 1.3;
-      word-break: keep-all;
+      margin-bottom: 4px;
     }
 
-    .tile-sub {
-      font-size: 0.73rem;
-      color: var(--sub);
+    .char-team {
+      font-size: 0.95rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 12px;
     }
 
-    .tile.empty {
-      background: rgba(15, 23, 42, 0.42);
-      border-style: dashed;
-      border-color: rgba(148, 163, 184, 0.16);
-      cursor: default;
-      opacity: 0.68;
+    .char-short {
+      font-size: 1.05rem;
+      color: var(--muted);
     }
 
-    .tile.empty .icon-box {
-      background: rgba(30, 41, 59, 0.5);
+    .char-more {
+      margin-top: 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 24px;
+      max-width: 640px;
+      width: 100%;
+      padding: 36px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
       font-size: 1.3rem;
-      color: var(--sub);
+      cursor: pointer;
     }
 
-    @media (max-width: 760px) {
-      .grid-4x4 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-      .tile {
-        min-height: 138px;
-      }
-      .search-input {
-        width: 100%;
-      }
+    .modal h3 {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .modal .team-label {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 18px;
+    }
+
+    .modal p {
+      font-size: 1.15rem;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    /* 영상 가이드 */
+    .video-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .video-card h4 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: var(--gold);
+    }
+
+    .video-keyword {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1rem;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="top-bar">
-      <div class="title-group">
-        <h1>🎮 4×4 게임 & 스튜디오 허브</h1>
-        <p>아이콘을 누르면 연결된 페이지가 새 탭으로 바로 열립니다.</p>
+
+  <header>
+    <div class="nav-inner">
+      <div class="logo">AVENGERS: <span>DOOMSDAY</span></div>
+      <nav>
+        <a href="#concepts">핵심 개념</a>
+        <a href="#earths">지구 번호</a>
+        <a href="#loki">로키 특별편</a>
+        <a href="#characters">등장인물 도감</a>
+        <a href="#videos">영상 가이드</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-badge">엄마와 가족을 위한 100% 쉬운 TV 가이드</div>
+    <h1>어벤져스: <span>둠스데이</span><br />한눈에 완전 정복</h1>
+    <p>
+      어벤져스를 하나도 몰라도 괜찮아요! 멀티버스, 인커전, 지구 번호, 로키와 닥터 둠까지
+      영화 보기 전에 꼭 알아야 할 내용만 큼직하고 쉽게 정리했습니다.
+    </p>
+    <div class="hero-actions">
+      <a href="#concepts" class="btn btn-primary">멀티버스·인커전부터 보기</a>
+      <a href="#characters" class="btn btn-secondary">등장인물 도감 바로가기</a>
+    </div>
+  </section>
+
+  <!-- 핵심 개념 -->
+  <section id="concepts" class="container">
+    <h2 class="section-title">1. 딱 두 가지만 알면 영화가 100% 이해돼요</h2>
+    <p class="section-sub">어려운 SF 용어는 버리고 일상 비유로 쉽게 이해해 보세요.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="card-tag tag-blue">개념 ①</span>
+        <h3>멀티버스 (Multiverse)</h3>
+        <p>우리가 사는 우주 말고도, 똑같은 지구가 조금씩 다른 모습으로 존재하는 <strong>수많은 평행우주</strong>를 말합니다.</p>
+        <div class="analogy-box">
+          💡 <strong>엄마를 위한 비유:</strong> 아파트 101동, 102동, 103동처럼 겉은 비슷한데 각 집마다 사는 가족과 분위기가 다른 것과 같아요!
+        </div>
       </div>
 
-      <div class="controls">
-        <button class="chip-btn active" data-filter="ALL" onclick="setFilter('ALL', this)">전체 (11)</button>
-        <button class="chip-btn" data-filter="GAME" onclick="setFilter('GAME', this)">게임</button>
-        <button class="chip-btn" data-filter="TOOL" onclick="setFilter('TOOL', this)">제작·활동</button>
-        <input class="search-input" id="searchBox" type="search" placeholder="이름 검색..." oninput="renderGrid()" />
+      <div class="card">
+        <span class="card-tag tag-red">개념 ②</span>
+        <h3>인커전 (Incursion)</h3>
+        <p>서로 다른 두 우주(지구)가 <strong>정면으로 충돌해서 둘 중 하나 혹은 둘 다 사라져 버리는 대재앙</strong>입니다.</p>
+        <div class="analogy-box">
+          💡 <strong>엄마를 위한 비유:</strong> 고속도로에서 다른 차선을 달리던 두 차가 정면충돌 직전인 상황이에요. 영웅들은 이걸 막으려고 뭉칩니다!
+        </div>
       </div>
-    </header>
+    </div>
+  </section>
 
-    <main class="grid-4x4" id="hubGrid"></main>
+  <!-- 지구 번호 -->
+  <section id="earths" class="container">
+    <h2 class="section-title">2. 지구-616? 828? 10005? 뭐가 다른가요?</h2>
+    <p class="section-sub">평행우주마다 구별하기 쉽게 붙여놓은 '아파트 동·호수'라고 생각하면 편해요.</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="card-tag tag-gold">메인 우주</span>
+        <h3>지구-616</h3>
+        <p>지금까지 우리가 봤던 <strong>어벤져스</strong>(캡틴 아메리카, 토르, 닥터 스트레인지, 스파이더맨 등)가 사는 기본 우주입니다.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-blue">레트로 미래 우주</span>
+        <h3>지구-828</h3>
+        <p><strong>판타스틱 4</strong>가 사는 세계! 1960년대 복고풍 느낌에 첨단 우주 과학이 섞인 독특한 지구입니다.</p>
+      </div>
+
+      <div class="card">
+        <span class="card-tag tag-green">돌연변이 우주</span>
+        <h3>지구-10005</h3>
+        <p>옛날부터 사랑받아온 <strong>엑스맨</strong>(프로페서 X, 매그니토, 사이클롭스, 울버린 등)이 사는 우주입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 로키 특별편 -->
+  <section id="loki" class="container">
+    <h2 class="section-title">3. 이 모든 우주를 붙잡고 있는 숨은 핵심: 로키</h2>
+    <p class="section-sub">둠스데이의 판도를 뒤흔드는 가장 중요한 인물이에요.</p>
+
+    <div class="loki-box">
+      <div class="loki-emoji">🌳👑</div>
+      <div>
+        <h3>이야기의 신, 로키 (Loki)</h3>
+        <p>
+          옛날엔 토르의 말썽쟁이 동생이었지만, 드라마 <strong>〈로키 시즌 2〉</strong> 끝에서
+          모든 멀티버스 시간선을 두 손으로 직접 붙잡고 살려낸 <strong>‘우주의 나무지기’</strong>가 되었습니다.
+        </p>
+        <p>
+          <strong>왜 중요할까요?</strong> 멀티버스가 무너지는 인커전 위기 속에서, 모든 우주를 지탱하는
+          로키가 <strong>닥터 둠</strong>과 어떤 식으로 마주치게 될지가 이번 영화 최고의 관전 포인트 중 하나입니다!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 등장인물 도감 -->
+  <section id="characters" class="container">
+    <h2 class="section-title">4. 등장인물 총출동 도감 (클릭해서 크게 보기)</h2>
+    <p class="section-sub">TV에서 카드를 누르면 엄마를 위한 쉬운 비유와 주목 포인트가 크게 열립니다.</p>
+
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-filter="all">전체 보기</button>
+      <button class="filter-btn" data-filter="villain">최종 빌런</button>
+      <button class="filter-btn" data-filter="avengers">어벤져스</button>
+      <button class="filter-btn" data-filter="new-avengers">뉴 어벤져스(썬더볼츠)</button>
+      <button class="filter-btn" data-filter="f4">판타스틱 4</button>
+      <button class="filter-btn" data-filter="xmen">엑스맨</button>
+      <button class="filter-btn" data-filter="allies">신·조력자</button>
+    </div>
+
+    <div class="char-grid" id="charGrid"></div>
+  </section>
+
+  <!-- 유튜브 영상 가이드 -->
+  <section id="videos" class="container">
+    <h2 class="section-title">5. TV 유튜브에서 같이 검색해 보면 좋은 영상 3선</h2>
+    <p class="section-sub">리모컨 음성 검색으로 아래 제목을 찾아보시면 5분 만에 분위기가 확 잡힙니다.</p>
+
+    <div class="grid-3">
+      <div class="video-card">
+        <h4>① 로키 시즌 2 엔딩 명장면</h4>
+        <p>로키가 어떻게 멀티버스를 붙잡고 '이야기의 신'이 되었는지 눈으로 바로 확인할 수 있는 영상입니다.</p>
+        <div class="video-keyword">🔍 로키 시즌2 엔딩 장면</div>
+      </div>
+
+      <div class="video-card">
+        <h4>② 닥터 둠 로다주 발표 현장</h4>
+        <p>아이언맨이었던 로버트 다우니 주니어가 녹색 망토와 가면을 쓰고 깜짝 등장해 전 세계가 열광한 현장입니다.</p>
+        <div class="video-keyword">🔍 로버트 다우니 주니어 닥터둠 발표</div>
+      </div>
+
+      <div class="video-card">
+        <h4>③ 어벤져스: 둠스데이 관련 예고편</h4>
+        <p>영화 개봉 전 공개된 공식 티저/예고편과 멀티버스 설명 쇼츠를 가족과 함께 미리 감상해 보세요.</p>
+        <div class="video-keyword">🔍 어벤져스 둠스데이 공식 예고편</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container">
+    어벤져스: 둠스데이 가족 관람용 TV 가이드 • 즐거운 영화 관람 되세요!
+  </footer>
+
+  <!-- 상세 모달 -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="닫기">×</button>
+      <div id="modalIcon" style="font-size:3rem; margin-bottom:10px;"></div>
+      <h3 id="modalName"></h3>
+      <div class="team-label" id="modalTeam"></div>
+      <p id="modalDesc"></p>
+      <div class="analogy-box" id="modalAnalogy"></div>
+    </div>
   </div>
 
   <script>
-    const ITEMS = [
+    const characters = [
       {
-        slot: 1,
-        title: "꾸며봐요 도토리 마을!",
-        sub: "도토리 마을 꾸미기",
-        icon: "🌰",
-        type: "GAME",
-        tag: "게임",
-        url: "https://kcyboy123-png.github.io/learning-games-extra/village-hanpan/village-next/"
+        name: "닥터 둠 (빅터 폰 둠)",
+        team: "최종 빌런",
+        category: "villain",
+        icon: "🎭",
+        short: "로버트 다우니 주니어가 연기하는 천재 과학자이자 마법사.",
+        desc: "아이언맨으로 유명했던 배우 '로버트 다우니 주니어'가 이번에는 절대 악역 닥터 둠으로 돌아옵니다. 최첨단 갑옷과 강력한 흑마법을 동시에 다루는 최강의 빌런입니다.",
+        analogy: "💡 엄마를 위한 비유: '아이언맨'과 '닥터 스트레인지'를 합쳐놓은 천재인데, 이번엔 악당 쪽 보스예요!"
       },
       {
-        slot: 2,
-        title: "미션클래스",
-        sub: "미션 & 활동 플랫폼",
-        icon: "🎯",
-        type: "TOOL",
-        tag: "활동",
-        url: "https://missionclass.com"
+        name: "캡틴 아메리카 (샘 윌슨)",
+        team: "어벤져스 (지구-616)",
+        category: "avengers",
+        icon: "🛡️",
+        short: "스티브 로저스의 방패를 이어받은 새로운 리더.",
+        desc: "초능력은 없지만 날개 달린 슈트와 불굴의 의지로 어벤져스를 다시 이끄는 든든한 대장입니다.",
+        analogy: "💡 엄마를 위한 비유: 옛날 캡틴(스티브)의 믿음직한 후배가 물려받은 반장 자리!"
       },
       {
-        slot: 3,
-        title: "엔트리",
-        sub: "블록코딩 & 작품",
-        icon: "🐱",
-        type: "TOOL",
-        tag: "코딩",
-        url: "https://playentry.org"
+        name: "토르",
+        team: "어벤져스 (지구-616)",
+        category: "avengers",
+        icon: "⚡",
+        short: "번개를 다루는 아스가르드의 신이자 로키의 형.",
+        desc: "강력한 도끼 스톰브레이커를 들고 싸우는 천둥의 신입니다. 멀티버스를 지탱하는 동생 로키와 다시 엮일지가 큰 기대 포인트예요.",
+        analogy: "💡 엄마를 위한 비유: 망치·도끼 들고 번개 쏘는 근육질 형! 동생 로키 때문에 마음고생이 많아요."
       },
       {
-        slot: 4,
-        title: "캔바",
-        sub: "디자인 만들기",
-        icon: "🎨",
-        type: "TOOL",
-        tag: "디자인",
-        url: "https://www.canva.com/ko_kr/create/"
+        name: "앤트맨 (스콧 랭)",
+        team: "어벤져스 (지구-616)",
+        category: "avengers",
+        icon: "🐜",
+        short: "몸을 개미만큼 작게, 건물만큼 크게 바꾸는 아빠 히어로.",
+        desc: "유쾌하고 가족을 사랑하는 히어로로, 작은 크기와 양자 세계 지식을 활용해 위기마다 큰 역할을 합니다.",
+        analogy: "💡 엄마를 위한 비유: 딸바보 개그맨 같은 아빠인데, 버튼 하나로 거인도 됐다가 개미도 돼요."
       },
       {
-        slot: 5,
-        title: "대한타이쿤",
-        sub: "승진 & 국가 시뮬레이터",
-        icon: "🏛️",
-        type: "GAME",
-        tag: "게임",
-        url: "https://kimrojun0414.github.io/KoreaSimuliater/"
+        name: "닥터 스트레인지",
+        team: "어벤져스 / 신·조력자",
+        category: "allies",
+        icon: "🔮",
+        short: "차원의 문을 열고 마법을 쓰는 최고 마법사.",
+        desc: "인커전과 멀티버스 문제를 가장 잘 알고 있는 인물 중 하나입니다.",
+        analogy: "💡 엄마를 위한 비유: 손으로 주황색 불꽃 동그라미 그려서 어디든 순간이동 시켜주는 천재 의사 출신 마법사!"
       },
       {
-        slot: 6,
-        title: "미스터리 거래소",
-        sub: "주식 추론 심리전",
-        icon: "📈",
-        type: "GAME",
-        tag: "게임",
-        url: "https://kimrojun0414.github.io/Mysterious/"
+        name: "샹치",
+        team: "어벤져스 (지구-616)",
+        category: "avengers",
+        icon: "💍",
+        short: "신비한 팔찌 '텐 링즈'를 쓰는 무술 달인.",
+        desc: "화려한 맨몸 액션과 엄청난 에너지를 내뿜는 10개의 링으로 전투를 이끕니다.",
+        analogy: "💡 엄마를 위한 비유: 엄청난 에너지를 내는 팔찌 10개를 차고 무술하는 젊은 고수!"
       },
       {
-        slot: 7,
-        title: "한국야구",
-        sub: "프로야구 시뮬·액션",
-        icon: "⚾",
-        type: "GAME",
-        tag: "게임",
-        url: "https://kimrojun0414.github.io/baseball/"
+        name: "블랙 팬서 (슈리)",
+        team: "어벤져스 / 와칸다",
+        category: "allies",
+        icon: "🐆",
+        short: "첨단 국가 와칸다의 여왕이자 천재 과학자.",
+        desc: "전설의 금속 비브라늄 슈트를 입고 지성과 민첩함으로 나라와 지구를 지킵니다.",
+        analogy: "💡 엄마를 위한 비유: 세계에서 제일 기술 좋은 나라의 똑똑한 공주님이자 흑표범 슈트 전사!"
       },
       {
-        slot: 8,
-        title: "방파제 포격대",
-        sub: "탱크 슈팅·전술",
-        icon: "💥",
-        type: "GAME",
-        tag: "게임",
-        url: "https://dew978.github.io/tank/"
+        name: "네이머",
+        team: "탈로칸 (조력자)",
+        category: "allies",
+        icon: "🌊",
+        short: "발목에 날개가 달린 바다 밑 제국의 왕.",
+        desc: "강력한 힘과 바다 군대를 이끄는 인물로, 지상 세계와 협력하기도 하고 충돌하기도 합니다.",
+        analogy: "💡 엄마를 위한 비유: 바다 속 숨겨진 왕국을 다스리는 강력한 아쿠아맨 스타일의 왕!"
       },
       {
-        slot: 9,
-        title: "과자저택 탈출",
-        sub: "미션 탈출 게임",
-        icon: "🍪",
-        type: "GAME",
-        tag: "게임",
-        url: "https://dew978.github.io/love-mission/"
+        name: "옐레나 벨로바 & 버키",
+        team: "뉴 어벤져스 (썬더볼츠)",
+        category: "new-avengers",
+        icon: "⭐",
+        short: "거친 과거를 가진 실전 최강 스파이·특수부대 팀.",
+        desc: "블랙 위도우의 동생 옐레나, 캡틴 아메리카의 절친 버키(윈터 솔져), 레드 가디언 등이 뭉친 거침없는 팀입니다.",
+        analogy: "💡 엄마를 위한 비유: 착한 모범생 어벤져스와 달리, 산전수전 다 겪은 '특수요원 아저씨·언니들' 모임!"
       },
       {
-        slot: 10,
-        title: "호박저택 탈출",
-        sub: "할로윈 탈출 게임",
-        icon: "🎃",
-        type: "GAME",
-        tag: "게임",
-        url: "https://dew978.github.io/halloween/"
+        name: "판타스틱 4 (지구-828)",
+        team: "판타스틱 4",
+        category: "f4",
+        icon: "4️⃣",
+        short: "우주 가족 히어로 4인방 (고무인간·투명·불꽃·돌덩이).",
+        desc: "리드 리처즈(천재 과학자·고무몸), 수 스톰(투명·방어막), 조니 스톰(불꽃 인간), 벤 그림(괴력 바위인간)으로 이루어진 가족 팀입니다.",
+        analogy: "💡 엄마를 위한 비유: 초능력 가진 가족끼리 뭉쳐서 우주 괴물과 싸우는 원조 히어로 패밀리!"
       },
       {
-        slot: 11,
-        title: "페들렛",
-        sub: "아이디어 보드",
-        icon: "📌",
-        type: "TOOL",
-        tag: "보드",
-        url: "https://ko.padlet.com"
+        name: "엑스맨 (지구-10005)",
+        team: "엑스맨",
+        category: "xmen",
+        icon: "✖️",
+        short: "눈에서 레이저, 금속 조종, 마음 읽기 등 돌연변이 군단.",
+        desc: "프로페서 X(텔레파시), 매그니토(금속 조종), 사이클롭스(눈 레이저), 나이트크롤러 등 전설적인 멤버들이 대거 합류합니다.",
+        analogy: "💡 엄마를 위한 비유: 옛날 영화에서 보던 '초능력 학교' 졸업생들이 이번 영화에서 한꺼번에 우정 출연해요!"
+      },
+      {
+        name: "로키",
+        team: "신·조력자 (멀티버스)",
+        category: "allies",
+        icon: "🌳",
+        short: "모든 우주의 시간선을 두 손으로 지탱하는 '이야기의 신'.",
+        desc: "장난의 신에서 이제는 온 우주를 지키는 가장 숭고한 존재가 되었습니다. 둠스데이 스토리의 핵심 열쇠를 쥐고 있습니다.",
+        analogy: "💡 엄마를 위한 비유: 사고뭉치 막내아들이 철들어서 이제 온 집안(우주) 기둥을 혼자 떠받치고 있어요!"
       }
     ];
 
-    const TOTAL_SLOTS = 16;
-    let currentFilter = "ALL";
+    const charGrid = document.getElementById('charGrid');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalClose = document.getElementById('modalClose');
 
-    function setFilter(filter, btnEl) {
-      currentFilter = filter;
-      document.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      renderGrid();
+    function renderCharacters(filter = 'all') {
+      charGrid.innerHTML = '';
+      const filtered = filter === 'all'
+        ? characters
+        : characters.filter(c => c.category === filter);
+
+      filtered.forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'char-card';
+        card.innerHTML = `
+          <div>
+            <div class="char-icon">${c.icon}</div>
+            <div class="char-name">${c.name}</div>
+            <div class="char-team">${c.team}</div>
+            <div class="char-short">${c.short}</div>
+          </div>
+          <div class="char-more">눌러서 쉬운 비유 보기 →</div>
+        `;
+        card.addEventListener('click', () => openModal(c));
+        charGrid.appendChild(card);
+      });
     }
 
-    function openExternal(url) {
-      const win = window.open(url, "_blank", "noopener,noreferrer");
-      if (!win) {
-        window.location.href = url;
-      }
+    function openModal(c) {
+      document.getElementById('modalIcon').textContent = c.icon;
+      document.getElementById('modalName').textContent = c.name;
+      document.getElementById('modalTeam').textContent = c.team;
+      document.getElementById('modalDesc').textContent = c.desc;
+      document.getElementById('modalAnalogy').textContent = c.analogy;
+      modalBackdrop.classList.add('open');
     }
 
-    function renderGrid() {
-      const query = (document.getElementById("searchBox").value || "").trim().toLowerCase();
-      const grid = document.getElementById("hubGrid");
-      const html = [];
+    modalClose.addEventListener('click', () => modalBackdrop.classList.remove('open'));
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove('open');
+    });
 
-      for (let i = 1; i <= TOTAL_SLOTS; i++) {
-        const item = ITEMS.find(x => x.slot === i);
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderCharacters(btn.dataset.filter);
+      });
+    });
 
-        if (!item) {
-          html.push(`
-            <div class="tile empty" aria-disabled="true">
-              <span class="tile-num">#${String(i).padStart(2, "0")}</span>
-              <div class="icon-box">＋</div>
-              <div class="tile-title">빈 슬롯</div>
-              <div class="tile-sub">추가 예정</div>
-            </div>
-          `);
-          continue;
-        }
-
-        const matchType = currentFilter === "ALL" || item.type === currentFilter;
-        const matchQuery = !query || item.title.toLowerCase().includes(query) || item.sub.toLowerCase().includes(query);
-
-        if (!matchType || !matchQuery) {
-          html.push(`
-            <div class="tile empty" style="opacity:0.25;">
-              <span class="tile-num">#${String(i).padStart(2, "0")}</span>
-              <div class="icon-box">${item.icon}</div>
-              <div class="tile-title">${item.title}</div>
-              <div class="tile-sub">필터 제외</div>
-            </div>
-          `);
-          continue;
-        }
-
-        html.push(`
-          <button class="tile" type="button" onclick="openExternal('${item.url}')" title="${item.title} 열기">
-            <span class="tile-num">#${String(i).padStart(2, "0")}</span>
-            <span class="tile-badge">${item.tag}</span>
-            <div class="icon-box">${item.icon}</div>
-            <div class="tile-title">${item.title}</div>
-            <div class="tile-sub">${item.sub}</div>
-          </button>
-        `);
-      }
-
-      grid.innerHTML = html.join("");
-    }
-
-    renderGrid();
+    renderCharacters();
   </script>
 </body>
 </html>
